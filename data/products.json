@@ -1174,7 +1174,7 @@
     "year": 2023,
     "date": "2023-08-03",
     "category": "shirts",
-    "title": "ICI CEST PARIS DAISY TEE",
+    "title": "T-SHIRT",
     "caption": "",
     "images": [
       "assets/archive/2023_shirts_ici-cest-paris-daisy-tee.jpg"
@@ -4503,7 +4503,8 @@
       "assets/archive/2019_shirts_bandana-shirts_8.jpg",
       "assets/archive/2019_shirts_bandana-shirts_9.jpg",
       "assets/archive/2019_shirts_bandana-shirts_10.jpg"
-    ]
+    ],
+    "partner": "miyagi-hidetaka"
   },
   {
     "id": "2019_cap_knit-beanie-neon-orange",
