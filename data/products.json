@@ -4353,7 +4353,7 @@
     "year": 2019,
     "date": "2019-10-01",
     "category": "cap",
-    "title": "PMO®➖KNIT CAP (BLACK)",
+    "title": "PMO®➖KNIT CAP #4 (BLACK)",
     "caption": "",
     "images": [
       "assets/archive/2019_cap_knit-cap-black.jpg",
@@ -4367,7 +4367,7 @@
     "year": 2019,
     "date": "2019-10-01",
     "category": "cap",
-    "title": "PMO®➖KNIT CAP (DAISY)",
+    "title": "PMO®➖KNIT CAP #4 (DAISY)",
     "caption": "",
     "images": [
       "assets/archive/2019_cap_knit-cap-daisy.jpg",
@@ -4649,7 +4649,7 @@
     "year": 2019,
     "date": "2019-05-10",
     "category": "cap",
-    "title": "PMO®➖KNIT CAP (KHAKI)",
+    "title": "PMO®➖KNIT CAP #2 (KHAKI)",
     "caption": "",
     "images": [
       "assets/archive/2019_cap_knit-cap-khaki.jpg",
@@ -4806,7 +4806,7 @@
     "year": 2018,
     "date": "2018-01-30",
     "category": "cap",
-    "title": "PMO®➖KNIT CAP (RED)",
+    "title": "PMO®➖KNIT CAP #2 (RED)",
     "caption": "",
     "images": [
       "assets/archive/2018_cap_knit-cap-red.jpg",
@@ -4930,7 +4930,7 @@
     "year": 2017,
     "date": "2017-12-17",
     "category": "cap",
-    "title": "PMO®➖KNIT CAP (WHITE)",
+    "title": "PMO®➖KNIT CAP #2 (WHITE)",
     "caption": "",
     "images": [
       "assets/archive/2017_cap_knit-cap-white.jpg",
@@ -5493,6 +5493,17 @@
     "caption": "",
     "images": [
       "assets/archive/2016_accessory_neckband-earphones.jpg"
+    ]
+  },
+  {
+    "id": "2016_cap_knit-cap-2-black",
+    "year": 2016,
+    "date": "2016-12-15",
+    "category": "cap",
+    "title": "PMO®➖KNIT CAP #2 (BLACK)",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_cap_knit-cap-2-black.jpg"
     ]
   },
   {
