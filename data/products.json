@@ -4493,7 +4493,6 @@
     "title": "BANDANA SHIRTS",
     "caption": "",
     "images": [
-      "assets/archive/2019_shirts_bandana-shirts.jpg",
       "assets/archive/2019_shirts_bandana-shirts_2.jpg",
       "assets/archive/2019_shirts_bandana-shirts_3.jpg",
       "assets/archive/2019_shirts_bandana-shirts_4.jpg",
@@ -4724,22 +4723,24 @@
     "year": 2017,
     "date": "2017-12-20",
     "category": "cap",
-    "title": "LOGO BALL CAP BLACK",
+    "title": "PMO X COLETTE BALL CAP BLACK",
     "caption": "",
     "images": [
       "assets/archive/2017_cap_logo-ball-cap-black.jpg"
-    ]
+    ],
+    "partner": "colette"
   },
   {
     "id": "2017_cap_logo-ball-cap-blue",
     "year": 2017,
     "date": "2017-12-20",
     "category": "cap",
-    "title": "LOGO BALL CAP BLUE",
+    "title": "PMO X COLETTE BALL CAP BLUE",
     "caption": "",
     "images": [
       "assets/archive/2017_cap_logo-ball-cap-blue.jpg"
-    ]
+    ],
+    "partner": "colette"
   },
   {
     "id": "2017_accessory_red-leather-pouch",
@@ -4871,17 +4872,6 @@
       "assets/archive/2017_shirts_turtleneck-shirt_4.jpg",
       "assets/archive/2017_shirts_turtleneck-shirt_5.jpg",
       "assets/archive/2017_shirts_turtleneck-shirt_6.jpg"
-    ]
-  },
-  {
-    "id": "2017_shirts_peace-symbol-all-over-t-shirt-black",
-    "year": 2017,
-    "date": "2017-09-21",
-    "category": "shirts",
-    "title": "PMO PEACE SYMBOL ALL-OVER TANK TOP (BLACK)",
-    "caption": "",
-    "images": [
-      "assets/archive/2017_shirts_peace-symbol-all-over-t-shirt-black.jpg"
     ]
   },
   {
