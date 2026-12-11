@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages (프로젝트 페이지): https://yeodh10.github.io/pmo-fan-archive/
+// GitHub Pages (조직 사이트): https://pmo-archive.github.io/
 export default defineConfig({
-  site: 'https://yeodh10.github.io',
-  base: '/pmo-fan-archive',
+  site: 'https://pmo-archive.github.io',
   devToolbar: { enabled: false },
 });

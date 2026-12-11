@@ -14,9 +14,9 @@ const pageDesc = description ?? '지드래곤의 브랜드 PEACEMINUSONE 비공�
 // 로고 폴백: public/assets/brand/logo.png가 있으면 이미지, 없으면 텍스트 로고
 const hasLogo = fs.existsSync(new URL('../../public/assets/brand/logo.png', import.meta.url));
 
-const base = import.meta.env.BASE_URL; // "/pmo-fan-archive/"
+const base = import.meta.env.BASE_URL; // "/"
 const baseNoSlash = base.replace(/\/$/, '');
-const ogImage = new URL(`${baseNoSlash}/assets/brand/og.jpg`, Astro.site ?? 'https://yeodh10.github.io').href;
+const ogImage = new URL(`${baseNoSlash}/assets/brand/og.jpg`, Astro.site ?? 'https://pmo-archive.github.io').href;
 
 const nav = [
   { href: `${baseNoSlash}/archive`, label: 'Archive' },
