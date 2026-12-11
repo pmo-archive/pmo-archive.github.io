@@ -41,6 +41,14 @@ const poem = t.poem
       ))}
     </section>
 
+    {t.quote && (
+      <section class="ph-quote">
+        {t.quote.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => (
+          <p class:list={['ph-quote-line', { 'ph-quote-head': i === 0 }]}>{l}</p>
+        ))}
+      </section>
+    )}
+
     <footer class="ph-outro">
       <p class="t-meta">{t.outro}</p>
     </footer>
@@ -111,6 +119,33 @@ const poem = t.poem
   .ph-line:nth-child(2) { padding-left: 1.5em; }
   .ph-line:nth-child(3) { padding-left: 3em; }
 
+  /* ── PEACE 인용 ── */
+  .ph-quote {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  .ph-quote-line {
+    font-size: var(--text-sm, 0.8rem);
+    letter-spacing: 0.16em;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .ph-quote-head {
+    font-size: var(--text-lg);
+    letter-spacing: 0.3em;
+    color: var(--fg);
+    margin-bottom: var(--space-1);
+  }
+
   .ph-outro {
     min-height: 30vh;
     display: flex;
@@ -121,6 +156,7 @@ const poem = t.poem
   :global(html.js) .ph-head > *,
   :global(html.js) .ph-word > *,
   :global(html.js) .ph-line,
+  :global(html.js) .ph-quote-line,
   :global(html.js) .ph-outro > * {
     opacity: 0;
     transform: translateY(22px);
@@ -138,7 +174,7 @@ const poem = t.poem
   gsap.registerPlugin(ScrollTrigger);
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const all = ['.ph-head > *', '.ph-word > *', '.ph-line', '.ph-outro > *'];
+  const all = ['.ph-head > *', '.ph-word > *', '.ph-line', '.ph-quote-line', '.ph-outro > *'];
 
   if (reduced) {
     gsap.set(all, { opacity: 1, y: 0 });
@@ -160,6 +196,13 @@ const poem = t.poem
         scrollTrigger: { trigger: st, start: 'top 75%' },
       });
     });
+
+    if (document.querySelector('.ph-quote')) {
+      gsap.to('.ph-quote-line', {
+        opacity: 1, y: 0, duration: 1.2, stagger: 0.35, ease: 'power3.out',
+        scrollTrigger: { trigger: '.ph-quote', start: 'top 70%' },
+      });
+    }
 
     gsap.to('.ph-outro > *', {
       opacity: 1, y: 0, duration: 1.2, ease: 'power3.out',
