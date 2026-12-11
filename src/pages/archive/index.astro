@@ -32,11 +32,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <button class="filter-btn" data-filter="category" data-value={c}>{c}</button>
         ))}
       </div>
+      <div class="filter-row">
+        <span class="t-meta filter-label">type</span>
+        <button class="filter-btn active" data-filter="type" data-value="all">all</button>
+        <button class="filter-btn" data-filter="type" data-value="pmo">pmo</button>
+        <button class="filter-btn" data-filter="type" data-value="collab">collab</button>
+        <a href={`${base}/collab`} class="t-meta filter-link">by partner →</a>
+      </div>
     </div>
 
     <div class="archive-grid">
       {products.map((p) => (
-        <div class="grid-cell" data-year={p.year} data-category={p.category}>
+        <div class="grid-cell" data-year={p.year} data-category={p.category} data-type={p.partner ? 'collab' : 'pmo'}>
           <ArchiveCard product={p} href={`${base}/archive/${p.id}`} />
         </div>
       ))}
@@ -102,6 +109,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .filter-btn.active {
     color: var(--fg);
     border-bottom: 1px solid var(--fg);
+  }
+
+  .filter-link {
+    margin-left: auto;
+    color: var(--faint);
+  }
+
+  .filter-link:hover {
+    color: var(--fg);
   }
 
   /* ── grid ── */
@@ -222,7 +238,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
 
   // ── 필터 ──
-  const state = { year: 'all', category: 'all' };
+  const state = { year: 'all', category: 'all', type: 'all' };
   const cells = [...document.querySelectorAll<HTMLElement>('.grid-cell')];
   const noResult = document.querySelector<HTMLElement>('.no-result');
 
@@ -231,7 +247,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     for (const cell of cells) {
       const ok =
         (state.year === 'all' || cell.dataset.year === state.year) &&
-        (state.category === 'all' || cell.dataset.category === state.category);
+        (state.category === 'all' || cell.dataset.category === state.category) &&
+        (state.type === 'all' || cell.dataset.type === state.type);
       cell.hidden = !ok;
       if (ok) visible += 1;
     }
@@ -248,7 +265,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     btn.addEventListener('click', () => {
       const { filter, value } = btn.dataset;
       if (!filter || !value) return;
-      state[filter as 'year' | 'category'] = value;
+      state[filter as 'year' | 'category' | 'type'] = value;
       document
         .querySelectorAll(`.filter-btn[data-filter="${filter}"]`)
         .forEach((b) => b.classList.toggle('active', b === btn));

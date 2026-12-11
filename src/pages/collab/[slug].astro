@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArchiveCard from '../../components/ArchiveCard.astro';
+import products from '../../../data/products.json';
+import partners from '../../../data/partners.json';
+
+export function getStaticPaths() {
+  return partners
+    .filter((pt) => products.some((p) => p.partner === pt.slug))
+    .map((pt) => ({ params: { slug: pt.slug }, props: { partner: pt } }));
+}
+
+const { partner } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const items = products.filter((p) => p.partner === partner.slug);
+// 연도별로 묶어 최신 연도부터
+const years = [...new Set(items.map((p) => p.year))].sort((a, b) => b - a);
+const byYear = years.map((y) => ({ year: y, items: items.filter((p) => p.year === y) }));
+const span = years.length > 1 ? `${years[years.length - 1]}–${years[0]}` : `${years[0]}`;
+---
+
+<Base title={`${partner.name} — Collab`} description={`PEACEMINUSONE × ${partner.name} — ${partner.note}`}>
+  <section class="partner-page">
+    <a href={`${base}/collab`} class="t-meta back">← collab</a>
+
+    <header class="partner-head">
+      <p class="t-meta">peaceminusone × · {span} · {items.length} records</p>
+      <h1 class="t-xl partner-title">{partner.name}</h1>
+      {partner.note && <p class="partner-note">{partner.note}</p>}
+    </header>
+
+    {byYear.map((g) => (
+      <section class="year-group" aria-label={`${g.year}`}>
+        {byYear.length > 1 && <h2 class="t-meta year-label">{g.year}</h2>}
+        <div class="partner-grid">
+          {g.items.map((p) => (
+            <ArchiveCard product={p} href={`${base}/archive/${p.id}`} />
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .partner-page {
+    padding: calc(var(--header-h) + var(--space-3)) var(--gutter) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .back {
+    color: var(--muted);
+  }
+
+  .back:hover {
+    color: var(--fg);
+  }
+
+  .partner-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: 48rem;
+  }
+
+  .partner-title {
+    letter-spacing: 0.02em;
+  }
+
+  .partner-note {
+    color: var(--muted);
+  }
+
+  .year-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .year-label {
+    color: var(--faint);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 721px) { .partner-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .partner-grid { grid-template-columns: repeat(5, 1fr); } }
+</style>
