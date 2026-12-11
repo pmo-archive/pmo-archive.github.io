@@ -10,7 +10,7 @@
     {
       "name": "pmo-admin",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["scripts/admin.mjs"],
+      "runtimeArgs": ["scripts/admin.mjs", "--lan"],
       "port": 4400
     }
   ]
