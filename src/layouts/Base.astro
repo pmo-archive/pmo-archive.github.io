@@ -22,9 +22,10 @@ const ogImage = new URL(`${baseNoSlash}/assets/brand/og.jpg`, Astro.site ?? 'htt
 const nav = [
   { href: `${baseNoSlash}/archive`, label: 'Archive' },
   { href: `${baseNoSlash}/collab`, label: 'Collab' },
-  { href: `${baseNoSlash}/exhibition`, label: 'Exhibition' },
-  { href: `${baseNoSlash}/timeline`, label: 'Timeline' },
-  { href: `${baseNoSlash}/philosophy`, label: 'Philosophy' },
+  // 비활성화: 아래 3개 페이지는 src/pages/_*.astro 로 꺼 둠 (되살리려면 파일명 앞 _ 제거 + 이 줄 주석 해제)
+  // { href: `${baseNoSlash}/exhibition`, label: 'Exhibition' },
+  // { href: `${baseNoSlash}/timeline`, label: 'Timeline' },
+  // { href: `${baseNoSlash}/philosophy`, label: 'Philosophy' },
   { href: `${baseNoSlash}/shop`, label: 'Shop' },
 ];
 
