@@ -1,21 +1,97 @@
 [
-  { "slug": "ambush", "name": "AMBUSH", "note": "런칭 해, 데님 재킷 한 벌." },
-  { "slug": "99-is", "name": "99%IS-", "note": "박종우의 99%IS-와 만든 코튼 캡." },
-  { "slug": "colette", "name": "COLETTE", "note": "파리 콜레트 입점 기념." },
-  { "slug": "dover-street-market", "name": "DOVER STREET MARKET", "note": "DSM 런던 입점과 함께 나온 핀 배지." },
-  { "slug": "fragment", "name": "FRAGMENT DESIGN", "note": "2019 복귀 드롭. 데이지 위에 번개." },
-  { "slug": "nike", "name": "NIKE", "note": "AF1 PARA-NOISE부터 KWONDO 1, 월드컵 'Tigers of Asia'까지." },
-  { "slug": "the-conveni", "name": "THE CONVENI", "note": "후지와라 히로시의 THE CONVENI 캡슐." },
-  { "slug": "miyagi-hidetaka", "name": "MIYAGI HIDETAKA", "note": "반다나 셔츠." },
-  { "slug": "helinox", "name": "HELINOX", "note": "캠핑 기어. 2023 레드(일본 한정), 2026 블랙." },
-  { "slug": "frederic-malle", "name": "FRÉDÉRIC MALLE", "note": "Musc Ravageur 데이지 에디션." },
-  { "slug": "monamhee", "name": "MONAMHEE", "note": "다이희·시희 플러시 키링." },
-  { "slug": "jacob-co", "name": "JACOB & CO.", "note": "데이지 펜던트와 귀걸이." },
-  { "slug": "mama-awards", "name": "MAMA AWARDS", "note": "2025 MAMA — PEACEMAMAONE." },
-  { "slug": "bang-olufsen", "name": "BANG & OLUFSEN", "note": "Beoplay H100 데이지 리미티드." },
-  { "slug": "verdy", "name": "VERDY", "note": "\"I BELIEVE IN ME\" 캡슐." },
-  { "slug": "toy-story", "name": "TOY STORY", "note": "디즈니·픽사 'THE FIRST FAN'." },
-  { "slug": "mcdonalds", "name": "McDONALD'S", "note": "'Too Bad' 뮤직비디오 속 그 모자." },
-  { "slug": "zo-friends", "name": "ZO&FRIENDS", "note": "'BLOOMING STEP' — 조아의 꽃발자국과 데이지." },
-  { "slug": "wildside", "name": "WILDSIDE YOHJI YAMAMOTO", "note": "런칭 10주년, 가죽과 울." }
+  {
+    "slug": "ambush",
+    "name": "AMBUSH",
+    "note": ""
+  },
+  {
+    "slug": "99-is",
+    "name": "99%IS-",
+    "note": ""
+  },
+  {
+    "slug": "colette",
+    "name": "COLETTE",
+    "note": ""
+  },
+  {
+    "slug": "dover-street-market",
+    "name": "DOVER STREET MARKET",
+    "note": ""
+  },
+  {
+    "slug": "fragment",
+    "name": "FRAGMENT DESIGN",
+    "note": ""
+  },
+  {
+    "slug": "nike",
+    "name": "NIKE",
+    "note": ""
+  },
+  {
+    "slug": "the-conveni",
+    "name": "THE CONVENI",
+    "note": ""
+  },
+  {
+    "slug": "miyagi-hidetaka",
+    "name": "MIYAGI HIDETAKA",
+    "note": ""
+  },
+  {
+    "slug": "helinox",
+    "name": "HELINOX",
+    "note": ""
+  },
+  {
+    "slug": "frederic-malle",
+    "name": "FRÉDÉRIC MALLE",
+    "note": ""
+  },
+  {
+    "slug": "monamhee",
+    "name": "MONAMHEE",
+    "note": ""
+  },
+  {
+    "slug": "jacob-co",
+    "name": "JACOB & CO.",
+    "note": ""
+  },
+  {
+    "slug": "mama-awards",
+    "name": "MAMA AWARDS",
+    "note": ""
+  },
+  {
+    "slug": "bang-olufsen",
+    "name": "BANG & OLUFSEN",
+    "note": ""
+  },
+  {
+    "slug": "verdy",
+    "name": "VERDY",
+    "note": ""
+  },
+  {
+    "slug": "toy-story",
+    "name": "TOY STORY",
+    "note": ""
+  },
+  {
+    "slug": "mcdonalds",
+    "name": "McDONALD'S",
+    "note": ""
+  },
+  {
+    "slug": "zo-friends",
+    "name": "ZO&FRIENDS",
+    "note": ""
+  },
+  {
+    "slug": "wildside",
+    "name": "WILDSIDE YOHJI YAMAMOTO",
+    "note": ""
+  }
 ]

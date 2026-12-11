@@ -34,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="tl-text">
           <p class="t-meta">{t.year}</p>
           <h2 class="t-lg tl-title">{t.title}</h2>
-          <p class="tl-body">{t.body}</p>
+          {t.body && <p class="tl-body">{t.body}</p>}
         </div>
       </section>
     ))}

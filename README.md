@@ -20,6 +20,7 @@
 |--------|------|
 | Home | 데이지 + 워드마크 히어로 → 2015 전시 풀스크린 챕터 → 셀렉티드 그리드 |
 | Archive | 전 제품 그리드(연도·카테고리 필터), 클릭 시 게시물 캐러셀 전체를 보는 상세 |
+| Exhibition | 피마원이 직접 연 단독 전시·팝업스토어만 연대순 기록(협업·입점·파티 제외). 사진마다 캡션, 원본 비율을 지키는 갤러리 + 라이트박스 |
 | Timeline | 2013 심볼 → 2015 전시 → 2016 설립 → 협업 → 현재, 스크롤 챕터 |
 | Philosophy | 브랜드 의미(이상과 현실의 교차점)를 시처럼 한 페이지로 |
 | Shop | 기본 `NO SIGNAL` 화면 |
@@ -28,7 +29,7 @@
 
 - [Astro](https://astro.build) — 정적 사이트
 - [GSAP](https://gsap.com) + ScrollTrigger — 스크롤 애니메이션
-- 콘텐츠/코드 분리: `data/products.json`, `data/timeline.json`
+- 콘텐츠/코드 분리: `data/products.json`, `data/timeline.json`, `data/exhibitions.json`
 
 ## 개발
 
@@ -37,6 +38,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # 정적 빌드 → dist/
 npm run scan     # public/assets/archive/ 스캔 → products.json 갱신
+npm run prep:exh # 전시 이미지 여백 정리 + 크기 기록 → exhibition-media.json
 ```
 
 ## 에셋 파이프라인

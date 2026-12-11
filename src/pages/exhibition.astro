@@ -1,48 +1,188 @@
 ---
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
-import exhibitions from '../../data/exhibitions.json';
+import exhibitionsRaw from '../../data/exhibitions.json';
+import media from '../../data/exhibition-media.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const publicDir = new URL('../../public/', import.meta.url);
+const EXH_DIR = new URL('assets/exhibitions/', publicDir);
 
-const events = exhibitions.map((e) => ({
-  ...e,
-  images: (e.images ?? []).filter((img) =>
-    fs.existsSync(new URL(`../../public/${img}`, import.meta.url))
-  ),
-}));
+// 실제 픽셀 크기를 알아야 비율대로 깔 수 있다. 매니페스트는 npm run prep:exh 가 만든다.
+const dims = media as Record<string, { w: number; h: number }>;
+
+const missing: string[] = [];
+const undocumented: string[] = [];
+
+type Shot = { src: string; file: string; w: number; h: number; ar: number };
+
+/**
+ * 저스티파이드 갤러리는 "한 줄에 들어갈 사진"을 미리 정해야 한다.
+ * 줄 높이를 CSS로 고정하면 flex가 폭만 늘려 비율이 깨지기 때문에,
+ * 빌드 때 줄을 묶고 각 줄에 aspect-ratio(= 비율의 합)를 준다.
+ * 그러면 어떤 화면 폭에서도 줄이 정확히 차고 사진 비율은 그대로다.
+ */
+const TARGET = 3.2; // 데스크톱: 한 줄 ≈ 사진 3장
+const TARGET_SM = 1.6; // 모바일: 한 줄 ≈ 사진 2장 (안 그러면 썸네일이 70px까지 작아진다)
+function packRows(images: Shot[], TARGET: number) {
+  const rows: { items: Shot[]; sum: number; full: boolean }[] = [];
+  let cur: Shot[] = [];
+  let sum = 0;
+  for (const im of images) {
+    cur.push(im);
+    sum += im.ar;
+    if (sum >= TARGET) {
+      rows.push({ items: cur, sum, full: true });
+      cur = [];
+      sum = 0;
+    }
+  }
+  if (cur.length) {
+    // 한 장만 덩그러니 남으면 앞 줄에 합친다 (외톨이 줄 방지).
+    // 단, 합쳐서 줄이 너무 빽빽해지면(=사진이 너무 작아지면) 그냥 둔다.
+    const prevRow = rows[rows.length - 1];
+    const wouldCram = prevRow && prevRow.sum + cur[0].ar > TARGET * 1.5;
+    if (cur.length === 1 && rows.length && !wouldCram) {
+      const prev = rows[rows.length - 1];
+      prev.items.push(cur[0]);
+      prev.sum += cur[0].ar;
+    } else {
+      // 거의 다 찬 마지막 줄은 그냥 채우고, 헐거우면 늘리지 않고 왼쪽 정렬로 둔다
+      rows.push({ items: cur, sum, full: sum >= TARGET * 0.85 });
+    }
+  }
+  return rows;
+}
+
+const events = [...exhibitionsRaw]
+  .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+  .map((e) => {
+    const images = (e.images ?? [])
+      .map((src) => {
+        const file = src.split('/').pop() as string;
+        if (!fs.existsSync(new URL(src, publicDir))) {
+          missing.push(src);
+          return null;
+        }
+        const d = dims[file];
+        if (!d) undocumented.push(file);
+        const w = d?.w ?? 1000;
+        const h = d?.h ?? 1000;
+        // 극단적인 파노라마/기둥 사진이 한 줄을 통째로 먹지 않게 방어.
+        // (현재 실제 범위는 0.47~2.28 — 아무것도 걸리지 않는 여유값)
+        const ar = Math.min(Math.max(w / h, 0.45), 2.6);
+        return { src, file, w, h, ar };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+    return {
+      ...e,
+      images,
+      rows: packRows(images, TARGET),
+      rowsSm: packRows(images, TARGET_SM),
+    };
+  })
+  ;
+
+// 빌드 때 조용히 사라지지 않도록 알린다
+if (missing.length) {
+  console.warn(`[exhibition] 파일 없음 ${missing.length}건: ${missing.join(', ')}`);
+}
+if (undocumented.length) {
+  console.warn(`[exhibition] 크기 미기록 ${undocumented.length}건 — npm run prep:exh 필요: ${undocumented.join(', ')}`);
+}
+const referenced = new Set(exhibitionsRaw.flatMap((e) => e.images ?? []).map((s) => s.split('/').pop()));
+const orphans = fs.existsSync(EXH_DIR)
+  ? fs.readdirSync(EXH_DIR).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !referenced.has(f))
+  : [];
+if (orphans.length) {
+  console.warn(`[exhibition] exhibitions.json 에 없는 파일 ${orphans.length}건: ${orphans.join(', ')}`);
+}
+
 const totalImages = events.reduce((s, e) => s + e.images.length, 0);
+const kinds = [...new Set(events.map((e) => e.kind))];
 ---
 
-<Base title="Exhibition">
+<Base
+  title="Exhibition"
+  description="PEACEMINUSONE 단독 전시 · 팝업스토어 기록."
+>
   <div class="exh">
     <header class="exh-head">
-      <p class="t-meta">exhibition · pop-up · party</p>
-      <h1 class="t-xl">전시 · 팝업</h1>
-      <p class="t-serif-i exh-sub">옷을 팔기 전에, 장면을 먼저 만들었다.</p>
-      <p class="t-meta exh-count">{events.length} events · {totalImages} images</p>
+      <h1 class="exh-title">Exhibition</h1>
     </header>
 
-    <div class="exh-events">
+    <nav class="exh-index" aria-label="전시 목록">
       {events.map((e) => (
-        <section class="event">
+        <a href={`#${e.id}`} class="idx">
+          <span class="idx-y">{e.year}</span>
+          <span class="idx-t">{e.title}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="exh-events">
+      {events.map((e, ei) => (
+        <section class="event" id={e.id}>
           <div class="event-head">
-            <p class="t-meta event-meta">{e.year} · {e.kind}</p>
+            <p class="t-meta event-meta">{e.dateLabel ?? e.year} · {e.kind}</p>
             <h2 class="t-lg event-title">{e.title}</h2>
             <p class="event-loc">{e.location}</p>
             {e.note && <p class="event-note t-serif-i">{e.note}</p>}
-            <p class="t-meta event-n">{e.images.length} {e.images.length > 1 ? 'images' : 'image'}</p>
+            {e.images.length > 0 && (
+              <p class="t-meta event-n">
+                {e.images.length} {e.images.length > 1 ? 'images' : 'image'}
+              </p>
+            )}
           </div>
 
-          {e.images.length > 0 && (
-            <div class:list={['event-gallery', { solo: e.images.length === 1 }]}>
-              {e.images.map((img, idx) => (
-                <figure class:list={['shot', { lead: idx === 0 && e.images.length > 2 }]}>
-                  <img src={`${base}/${img}`} alt={`${e.title} — ${e.location} (${idx + 1})`} loading="lazy" />
-                </figure>
+          {/* 넓은 화면과 좁은 화면은 한 줄에 담는 장수가 달라야 한다.
+              (모바일에서 데스크톱 묶음을 그대로 쓰면 썸네일이 70px까지 작아진다)
+              보이지 않는 쪽은 display:none 이라 이미지를 받지 않는다. */}
+          {e.images.length > 0 && [
+            { rows: e.rows, target: TARGET, cls: 'gal-wide' },
+            { rows: e.rowsSm, target: TARGET_SM, cls: 'gal-narrow' },
+          ].map((variant) => (
+            <div class:list={['gal', variant.cls, { solo: e.images.length === 1 }]}>
+              {variant.rows.map((row) => (
+                <div
+                  class:list={['row', { partial: !row.full }]}
+                  style={
+                    e.images.length === 1
+                      ? undefined
+                      : `--sum:${(row.full ? row.sum : variant.target).toFixed(4)}`
+                  }
+                >
+                  {row.items.map((im) => {
+                    const i = e.images.indexOf(im);
+                    const cap = (e as any).captions?.[im.file] as string | undefined;
+                    // 캡션이 있으면 그것이 대체텍스트다 (없을 때만 기계적인 문구로 대체)
+                    const alt = cap ?? `${e.title} — ${e.location} (${i + 1}/${e.images.length})`;
+                    return (
+                      <figure class="shot" style={`--ar:${im.ar.toFixed(4)}`}>
+                        <button
+                          type="button"
+                          class="shot-btn"
+                          data-src={`${base}/${im.src}`}
+                          data-cap={cap ?? `${e.title} — ${e.location}`}
+                          data-sub={`${e.title} · ${e.dateLabel ?? e.year} · ${e.location} · ${i + 1} / ${e.images.length}`}
+                          aria-label={`크게 보기 — ${alt}`}
+                        >
+                          <img
+                            src={`${base}/${im.src}`}
+                            width={im.w}
+                            height={im.h}
+                            alt={alt}
+                            loading={ei === 0 && i < 4 ? 'eager' : 'lazy'}
+                            decoding="async"
+                          />
+                        </button>
+                      </figure>
+                    );
+                  })}
+                </div>
               ))}
             </div>
-          )}
+          ))}
         </section>
       ))}
     </div>
@@ -51,12 +191,25 @@ const totalImages = events.reduce((s, e) => s + e.images.length, 0);
       <a href={`${base}/archive`} class="t-meta exh-outro-link">browse the archive →</a>
     </footer>
   </div>
+
+  <dialog class="lb" aria-label="사진 크게 보기">
+    <button class="lb-close" type="button" aria-label="닫기">✕</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="이전 사진">‹</button>
+    <button class="lb-nav lb-next" type="button" aria-label="다음 사진">›</button>
+    <figure class="lb-fig">
+      <img class="lb-img" src="" alt="" />
+      <figcaption class="lb-cap">
+        <span class="lb-cap-t"></span>
+        <span class="t-meta lb-cap-s"></span>
+      </figcaption>
+    </figure>
+  </dialog>
 </Base>
 
 <style>
   .exh {
     padding: calc(var(--header-h) + var(--space-4)) var(--gutter) var(--space-5);
-    max-width: 1200px;
+    max-width: 1280px;
     margin-inline: auto;
   }
 
@@ -66,10 +219,34 @@ const totalImages = events.reduce((s, e) => s + e.images.length, 0);
     flex-direction: column;
     justify-content: center;
     gap: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+  .exh-title { font-size: clamp(3.5rem, 12vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 500; }
+  .exh-count { color: var(--faint); margin-top: var(--space-1); }
+
+  /* ── 연도 인덱스 ─────────────────────────── */
+  .exh-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+    padding-block: var(--space-2);
+    border-block: 1px solid var(--line);
     margin-bottom: var(--space-4);
   }
-  .exh-sub { color: var(--muted); font-size: var(--text-lg); }
-  .exh-count { color: var(--faint); margin-top: var(--space-1); }
+  .idx {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .idx-y {
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    color: var(--faint);
+  }
+  .idx:hover { color: var(--fg); }
+  .idx:hover .idx-y { color: var(--muted); }
 
   .exh-events {
     display: flex;
@@ -81,6 +258,7 @@ const totalImages = events.reduce((s, e) => s + e.images.length, 0);
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+    scroll-margin-top: calc(var(--header-h) + var(--space-2));
   }
 
   .event-head {
@@ -93,31 +271,79 @@ const totalImages = events.reduce((s, e) => s + e.images.length, 0);
   .event-meta { color: var(--muted); }
   .event-title { font-weight: 500; letter-spacing: 0.01em; }
   .event-loc { color: var(--accent); font-size: var(--text-sm); letter-spacing: 0.04em; }
-  .event-note { color: var(--muted); margin-top: 0.2rem; }
+  .event-note { color: var(--muted); margin-top: 0.2rem; max-width: 62ch; }
   .event-n { color: var(--faint); margin-top: 0.3rem; }
 
-  /* 갤러리: 반응형 그리드, 첫 컷은 크게(2x2 span) */
-  .event-gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+  /* ── 갤러리: 원본 비율을 지키는 저스티파이드 행 ──
+     행 높이를 고정하고 폭을 비율에 비례해 늘리면
+     각 칸의 비율 = 사진의 비율이 되어, 잘리지도 빈칸이 남지도 않는다. */
+  .gal {
+    display: flex;
+    flex-direction: column;
     gap: 6px;
   }
-  .event-gallery.solo {
-    grid-template-columns: minmax(0, 720px);
+  .gal-narrow { display: none; }
+
+  /* 줄의 비율 = 그 줄에 든 사진 비율의 합.
+     → 폭이 얼마든 줄이 정확히 차고, 각 칸의 비율은 사진 원본 비율과 같아진다. */
+  .row {
+    display: flex;
+    gap: 6px;
+    aspect-ratio: var(--sum);
   }
 
   .shot {
     margin: 0;
-    overflow: hidden;
+    height: 100%;
+    min-width: 0;
+    flex-grow: var(--ar);
+    flex-shrink: 1;
+    flex-basis: 0;
     background: #101010;
-    aspect-ratio: 1 / 1;
+    overflow: hidden;
   }
-  .shot.lead {
-    grid-column: span 2;
-    grid-row: span 2;
+
+  /* 마지막 줄이 헐거우면 늘리지 않는다 — 원본 비율 그대로 좌측 정렬 */
+  .row.partial .shot {
+    flex: 0 0 auto;
+    width: auto;
   }
-  .event-gallery.solo .shot {
-    aspect-ratio: auto;
+  .row.partial .shot-btn { width: auto; }
+  .row.partial .shot img {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* 한 장뿐인 이벤트는 줄 규칙을 벗어나 원본 비율 그대로 크게 */
+  .gal.solo { --solo: clamp(280px, 46vw, 600px); }
+  .gal.solo .row { aspect-ratio: auto; }
+  .gal.solo .shot {
+    flex: 0 0 auto;
+    height: auto;
+    width: calc(var(--ar) * var(--solo));
+    max-width: 100%;
+    aspect-ratio: var(--ar);
+  }
+  .gal.solo .shot-btn { width: 100%; height: 100%; }
+  .gal.solo .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shot-btn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .shot-btn:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .shot img {
@@ -127,10 +353,6 @@ const totalImages = events.reduce((s, e) => s + e.images.length, 0);
     display: block;
     filter: brightness(0.92);
     transition: filter 0.4s ease, transform 0.6s var(--ease-out);
-  }
-  .event-gallery.solo .shot img {
-    height: auto;
-    object-fit: contain;
   }
   .shot:hover img {
     filter: brightness(1);
@@ -145,37 +367,195 @@ const totalImages = events.reduce((s, e) => s + e.images.length, 0);
   }
   .exh-outro-link:hover { color: var(--fg); }
 
+  /* ── 라이트박스 ──────────────────────────── */
+  .lb {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: rgba(8, 8, 8, 0.96);
+    color: var(--fg);
+    overflow: hidden;
+  }
+  .lb::backdrop { background: rgba(0, 0, 0, 0.9); }
+
+  .lb-fig {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .lb-img {
+    max-width: 100%;
+    max-height: calc(100dvh - 11rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .lb-cap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+  .lb-cap-t { font-size: var(--text-sm); color: var(--accent); }
+  .lb-cap-s { color: var(--muted); }
+
+  .lb-close,
+  .lb-nav {
+    position: absolute;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+  }
+  .lb-close:hover,
+  .lb-nav:hover { color: var(--fg); }
+  .lb-close:focus-visible,
+  .lb-nav:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .lb-close {
+    top: 1.1rem;
+    right: 1.25rem;
+    font-size: 1.1rem;
+    padding: 0.5rem;
+  }
+  .lb-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    padding: 0.5rem 0.9rem;
+  }
+  .lb-prev { left: 0.35rem; }
+  .lb-next { right: 0.35rem; }
+
+  /* ── 스크롤 리빌 (GSAP 제어) ─────────────── */
   :global(html.js) .exh-head > *,
+  :global(html.js) .exh-index,
   :global(html.js) .event {
     opacity: 0;
     transform: translateY(28px);
   }
+  /* 스크립트가 죽어도 내용이 영영 안 보이는 사고를 막는 안전판 */
+  :global(html.reveal-fallback) .exh-head > *,
+  :global(html.reveal-fallback) .exh-index,
+  :global(html.reveal-fallback) .event {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 
   @media (max-width: 760px) {
-    .event-gallery { grid-template-columns: repeat(2, 1fr); }
-    .shot.lead { grid-column: span 2; grid-row: auto; }
+    .gal-wide { display: none; }
+    .gal-narrow { display: flex; }
+    .lb-nav { font-size: 2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot:hover img { transform: none; }
   }
 </style>
 
 <script is:inline>
   document.documentElement.classList.add('js');
+  // GSAP 번들이 실패해도 3초 뒤에는 무조건 보이게 한다
+  window.__exhFallback = setTimeout(function () {
+    document.documentElement.classList.add('reveal-fallback');
+  }, 3000);
 </script>
 
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
   gsap.registerPlugin(ScrollTrigger);
+
+  const clearFallback = () => clearTimeout((window as any).__exhFallback);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reduced) {
-    gsap.set(['.exh-head > *', '.event'], { opacity: 1, y: 0 });
+    clearFallback();
+    gsap.set(['.exh-head > *', '.exh-index', '.event'], { opacity: 1, y: 0 });
   } else {
-    gsap.to('.exh-head > *', { opacity: 1, y: 0, duration: 1.0, stagger: 0.12, ease: 'power3.out', delay: 0.15 });
-    document.querySelectorAll('.event').forEach((el) => {
+    gsap.to('.exh-head > *', {
+      opacity: 1, y: 0, duration: 1.0, stagger: 0.12, ease: 'power3.out', delay: 0.15,
+      // 프레임이 실제로 돌기 시작했을 때만 안전판을 해제한다.
+      // (탭이 백그라운드거나 rAF가 멈춘 환경에선 안전판이 살아 있어야 한다)
+      onStart: clearFallback,
+    });
+    gsap.to('.exh-index', {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: 0.5,
+    });
+    document.querySelectorAll<HTMLElement>('.event').forEach((el) => {
       gsap.to(el, {
         opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' },
+        scrollTrigger: { trigger: el, start: 'top 88%' },
       });
     });
+    // 숨어 있던 탭이 돌아오면 스크롤 위치 기준을 다시 잡는다
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') ScrollTrigger.refresh();
+    });
+  }
+
+  // ── 라이트박스 ────────────────────────────
+  const dlg = document.querySelector<HTMLDialogElement>('.lb');
+  const allShots = [...document.querySelectorAll<HTMLButtonElement>('.shot-btn')];
+
+  if (dlg && allShots.length) {
+    const img = dlg.querySelector<HTMLImageElement>('.lb-img')!;
+    const capT = dlg.querySelector<HTMLElement>('.lb-cap-t')!;
+    const capS = dlg.querySelector<HTMLElement>('.lb-cap-s')!;
+
+    // 넓은/좁은 화면용 갤러리가 둘 다 DOM에 있으므로,
+    // 지금 화면에 실제로 보이는 쪽만 훑는다.
+    let shots: HTMLButtonElement[] = [];
+    let i = 0;
+
+    const show = (n: number) => {
+      i = (n + shots.length) % shots.length;
+      const b = shots[i];
+      img.src = b.dataset.src ?? '';
+      img.alt = b.querySelector('img')?.alt ?? '';
+      capT.textContent = b.dataset.cap ?? '';
+      capS.textContent = b.dataset.sub ?? '';
+    };
+
+    allShots.forEach((b) =>
+      b.addEventListener('click', () => {
+        shots = allShots.filter((s) => s.offsetParent !== null);
+        const n = shots.indexOf(b);
+        if (n < 0) return;
+        show(n);
+        dlg.showModal();
+      })
+    );
+
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.lb-next')!.addEventListener('click', () => show(i + 1));
+
+    // 사진 바깥(배경) 클릭으로 닫기
+    dlg.addEventListener('click', (ev) => {
+      const t = ev.target as HTMLElement;
+      if (t === dlg || t.classList.contains('lb-fig')) dlg.close();
+    });
+
+    dlg.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); show(i + 1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); show(i - 1); }
+    });
+
+    // 닫을 때 보던 사진으로 포커스 복귀
+    dlg.addEventListener('close', () => shots[i]?.focus());
   }
 </script>

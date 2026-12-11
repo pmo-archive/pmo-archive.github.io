@@ -899,7 +899,7 @@
     "category": "cap",
     "partner": "verdy",
     "title": "PMO® X VERDY \"I BELIEVE IN ME\" CAP",
-    "caption": "Verdy 협업 · 서울 전시 한정",
+    "caption": "",
     "images": [
       "assets/archive/2026_cap_x-verdy-i-believe-in-me.jpg",
       "assets/archive/2026_cap_x-verdy-i-believe-in-me_2.jpg"
@@ -912,7 +912,7 @@
     "category": "accessory",
     "partner": "verdy",
     "title": "PMO® X VERDY \"I BELIEVE IN ME\" CLIP",
-    "caption": "Verdy 협업 클립",
+    "caption": "",
     "images": [
       "assets/archive/2026_accessory_x-verdy-i-believe-in-me-clip.jpg",
       "assets/archive/2026_accessory_x-verdy-i-believe-in-me-clip_2.jpg"
@@ -1105,7 +1105,7 @@
     "category": "accessory",
     "partner": "frederic-malle",
     "title": "MUSC RAVAGEUR X PEACEMINUSONE",
-    "caption": "프레데릭 말 향수 에디션",
+    "caption": "",
     "images": [
       "assets/archive/2024_accessory_musc-ravageur.jpg"
     ]
@@ -1149,7 +1149,7 @@
     "category": "accessory",
     "partner": "helinox",
     "title": "PMO® X HELINOX GLOW PATCH",
-    "caption": "Helinox 협업 야광 패치",
+    "caption": "",
     "images": [
       "assets/archive/2023_accessory_x-helinox-glow-patch.jpg"
     ]
@@ -1934,7 +1934,7 @@
     "date": "2022-02-28",
     "category": "accessory",
     "title": "PMO®➖DAISY BROOCH (GOLD)",
-    "caption": "2022 데이지 브로치 골드",
+    "caption": "",
     "images": [
       "assets/archive/2022_accessory_daisy-brooch-gold.jpg"
     ]
@@ -2866,7 +2866,7 @@
     "date": "2021-02-10",
     "category": "outer",
     "title": "PMO®➖QUILTED LINER JACKET (BLACK)",
-    "caption": "2021 퀼팅 라이너",
+    "caption": "",
     "images": [
       "assets/archive/2021_outer_quilted-liner-jacket-black.jpg",
       "assets/archive/2021_outer_quilted-liner-jacket-black_2.jpg",
@@ -4141,7 +4141,7 @@
     "category": "shoes",
     "partner": "nike",
     "title": "PMO X NIKE AF1 PARA-NOISE 1.0",
-    "caption": "나이키 협업의 시작 — 칠해진 그림이 벗겨지는 신발",
+    "caption": "",
     "images": [
       "assets/archive/2019_shoes_nike-af1-paranoise.jpg"
     ]
@@ -4256,7 +4256,7 @@
     "date": "2019-10-01",
     "category": "accessory",
     "title": "PMO®➖LANYARD (BLACK)",
-    "caption": "2019 랜야드",
+    "caption": "",
     "images": [
       "assets/archive/2019_accessory_lanyard.jpg",
       "assets/archive/2019_accessory_lanyard_2.jpg",
@@ -4511,7 +4511,7 @@
     "date": "2019-05-10",
     "category": "cap",
     "title": "PMO®➖KNIT BEANIE (NEON ORANGE)",
-    "caption": "2019 네온 비니",
+    "caption": "",
     "images": [
       "assets/archive/2019_cap_knit-beanie-neon-orange.jpg",
       "assets/archive/2019_cap_knit-beanie-neon-orange_2.jpg",
@@ -4598,7 +4598,7 @@
     "category": "shirts",
     "partner": "fragment",
     "title": "PMO® X FRAGMENT LONG SLEEVE (BLACK)",
-    "caption": "fragment 협업",
+    "caption": "",
     "images": [
       "assets/archive/2019_shirts_x-fragment-long-sleeve.jpg"
     ]
@@ -4610,7 +4610,7 @@
     "category": "shirts",
     "partner": "fragment",
     "title": "PMO® X FRAGMENT T-SHIRT (BLACK)",
-    "caption": "fragment 협업",
+    "caption": "",
     "images": [
       "assets/archive/2019_shirts_x-fragment-t-shirt.jpg"
     ]
@@ -4635,7 +4635,7 @@
     "category": "cap",
     "partner": "fragment",
     "title": "PMO® X FRAGMENT BEANIE",
-    "caption": "fragment 협업",
+    "caption": "",
     "images": [
       "assets/archive/2019_cap_x-fragment-beanie.jpg"
     ]
@@ -4647,7 +4647,7 @@
     "category": "cap",
     "partner": "fragment",
     "title": "PMO® X FRAGMENT BUCKET HAT",
-    "caption": "fragment 협업",
+    "caption": "",
     "images": [
       "assets/archive/2019_cap_x-fragment-bucket-hat.jpg"
     ]
@@ -4659,7 +4659,7 @@
     "category": "accessory",
     "partner": "fragment",
     "title": "PMO® X FRAGMENT CLIP",
-    "caption": "fragment 협업",
+    "caption": "",
     "images": [
       "assets/archive/2019_accessory_x-fragment-clip.jpg"
     ]
@@ -4746,7 +4746,7 @@
     "date": "2017-12-20",
     "category": "cap",
     "title": "LOGO BALL CAP BLUE",
-    "caption": "2017 로고 볼캡 블루",
+    "caption": "",
     "images": [
       "assets/archive/2017_cap_logo-ball-cap-blue.jpg"
     ]
@@ -4757,7 +4757,7 @@
     "date": "2017-12-20",
     "category": "accessory",
     "title": "PMO®➖RED LEATHER POUCH",
-    "caption": "2017 가죽 파우치",
+    "caption": "",
     "images": [
       "assets/archive/2017_accessory_red-leather-pouch.jpg"
     ]
@@ -4817,7 +4817,7 @@
     "date": "2017-12-16",
     "category": "accessory",
     "title": "PMO®➖RED LEATHER CARD HOLDER",
-    "caption": "2017 가죽 카드홀더",
+    "caption": "",
     "images": [
       "assets/archive/2017_accessory_red-leather-card-holder.jpg"
     ]
@@ -5026,7 +5026,7 @@
     "date": "2017-06-23",
     "category": "accessory",
     "title": "PMO®➖SOCKS (WHITE)",
-    "caption": "2017 양말 화이트",
+    "caption": "",
     "images": [
       "assets/archive/2017_accessory_socks-white.jpg",
       "assets/archive/2017_accessory_socks-white_2.jpg",
@@ -5204,11 +5204,23 @@
     ]
   },
   {
+    "id": "2016_shirts_x-colette-hoodie-white",
+    "year": 2016,
+    "date": "2016-01-15",
+    "category": "shirts",
+    "partner": "colette",
+    "title": "PEACEMINUSONE X COLETTE HOODIE (WHITE)",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_shirts_x-colette-hoodie-white.jpg"
+    ]
+  },
+  {
     "id": "2017_shirts_black-hoodie",
     "year": 2017,
     "category": "shirts",
     "title": "BLACK HOODIE",
-    "caption": "2017 봄 드롭",
+    "caption": "",
     "images": [
       "assets/archive/2017_shirts_black-hoodie.jpg"
     ]

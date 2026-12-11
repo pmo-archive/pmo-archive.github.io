@@ -54,6 +54,8 @@ html {
 }
 
 body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
@@ -99,6 +101,9 @@ a:hover {
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
+
+h1, h2, h3, .t-xl, .t-lg { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 .t-xl {
   font-size: var(--text-xl);

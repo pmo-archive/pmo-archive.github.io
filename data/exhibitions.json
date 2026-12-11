@@ -1,128 +1,76 @@
 [
   {
-    "year": "2015",
-    "title": "Beyond the Stage",
+    "id": "2017-paris-exhibition",
+    "date": "2017-01-20",
+    "year": "2017",
+    "dateLabel": "2017.1",
+    "title": "PEACEMINUSONE EXHIBITION",
     "kind": "exhibition",
-    "location": "서울시립미술관 (SeMA), 서울",
-    "note": "브랜드보다 전시가 먼저였다. 국내외 작가 다수 · 200여 점.",
-    "images": [
-      "assets/exhibitions/2015_beyond-the-stage_01.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_02.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_03.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_04.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_05.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_06.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_07.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_08.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_09.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_10.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_11.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_12.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_13.jpg",
-      "assets/exhibitions/2015_beyond-the-stage_14.jpg"
-    ]
+    "location": "갤러리 프랑크 엘바즈, 파리",
+    "note": "PEACEMINUSONE 파리 단독 전시.",
+    "images": [],
+    "captions": {}
   },
   {
-    "year": "2016",
-    "title": "+82 Party",
-    "kind": "party",
-    "location": "서울",
-    "note": "설립 전후를 잇는 +82 파티 시리즈.",
-    "images": [
-      "assets/exhibitions/2016_82-party_01.jpg",
-      "assets/exhibitions/2016_82-party_02.jpg",
-      "assets/exhibitions/2016_82-party_03.jpg"
-    ]
-  },
-  {
-    "year": "2016–17",
-    "title": "colette",
-    "kind": "pop-up",
-    "location": "파리",
-    "note": "파리 콜레트 입점 · 인스토어.",
-    "images": [
-      "assets/exhibitions/2016_colette_01.jpg",
-      "assets/exhibitions/2016_colette_02.jpg",
-      "assets/exhibitions/2016_colette_03.jpg"
-    ]
-  },
-  {
-    "year": "2016",
-    "title": "Dover Street Market",
-    "kind": "pop-up",
-    "location": "런던",
-    "note": "DSM 런던 입점 — 첫 글로벌 리테일.",
-    "images": [
-      "assets/exhibitions/2016_dover-street-market-london_01.jpg"
-    ]
-  },
-  {
+    "id": "2017-seoul-popup",
+    "date": "2017-06-09",
     "year": "2017",
-    "title": "+82 Party",
-    "kind": "party",
-    "location": "파리 · 르 퐁퐁",
-    "note": "파리 패션위크 캡슐 프레젠테이션 클로징 파티.",
-    "images": [
-      "assets/exhibitions/2017_82-party_01.jpg",
-      "assets/exhibitions/2017_82-party_02.jpg",
-      "assets/exhibitions/2017_82-party_03.jpg",
-      "assets/exhibitions/2017_82-party_04.jpg",
-      "assets/exhibitions/2017_82-party_05.jpg",
-      "assets/exhibitions/2017_82-party_06.jpg",
-      "assets/exhibitions/2017_82-party_07.jpg",
-      "assets/exhibitions/2017_82-party_08.jpg",
-      "assets/exhibitions/2017_82-party_09.jpg",
-      "assets/exhibitions/2017_82-party_10.jpg"
-    ]
+    "dateLabel": "2017.6.9 – 6.12",
+    "title": "PEACEMINUSONE POP-UP STORE",
+    "kind": "popup",
+    "location": "배오개 다리 근처, 종로 · 서울",
+    "note": "PEACEMINUSONE 서울 팝업스토어.",
+    "images": [],
+    "captions": {}
   },
   {
+    "id": "2017-miami-alchemist",
+    "date": "2017-07-25",
     "year": "2017",
-    "title": "JOYCE",
-    "kind": "pop-up",
-    "location": "홍콩 · Pacific Place",
-    "note": "JOYCE 컬렉션 런칭.",
-    "images": [
-      "assets/exhibitions/2017_joyce_01.jpg"
-    ]
+    "dateLabel": "2017.7.25 – 7.30",
+    "title": "PEACEMINUSONE x ALCHEMIST",
+    "kind": "popup",
+    "location": "Alchemist, 1111 Lincoln Rd · 마이애미 비치",
+    "note": "PEACEMINUSONE × 알케미스트 마이애미 팝업스토어.",
+    "images": [],
+    "captions": {}
   },
   {
+    "id": "2017-osaka-hongkong",
+    "date": "2017-08-01",
     "year": "2017",
-    "title": "Dover Street Market",
-    "kind": "pop-up",
-    "location": "긴자, 도쿄",
-    "note": "DSM 긴자 입점.",
-    "images": [
-      "assets/exhibitions/2017_dover-street-market-ginza_01.jpg"
-    ]
+    "dateLabel": "2017",
+    "title": "PEACEMINUSONE POP-UP STORE",
+    "kind": "popup",
+    "location": "오사카 · 홍콩",
+    "note": "PEACEMINUSONE 오사카 · 홍콩 팝업스토어.",
+    "images": [],
+    "captions": {}
   },
   {
-    "year": "2017",
-    "title": "Levi’s ‘Icon’ Exhibition",
-    "kind": "exhibition",
-    "location": "로스앤젤레스",
-    "note": "리바이스 50주년 전시를 위해 커스텀한 트러커 재킷.",
-    "images": [
-      "assets/exhibitions/2017_levi-s-icon-exhibition_01.jpg"
-    ]
+    "id": "2018-jeju-popup",
+    "date": "2018-03-30",
+    "year": "2018",
+    "dateLabel": "2018.3.30 –",
+    "title": "PEACEMINUSONE POP-UP STORE",
+    "kind": "popup",
+    "location": "제주",
+    "note": "PEACEMINUSONE 제주 팝업스토어.",
+    "images": [],
+    "captions": {}
   },
   {
-    "year": "2024",
-    "title": "JOOPITER × Frieze Seoul",
-    "kind": "exhibition",
-    "location": "서울",
-    "note": "퍼렐의 JOOPITER가 연 G-DRAGON 아카이브 — Nothing but a G thang.",
-    "images": [
-      "assets/exhibitions/2024_joopiter-frieze-seoul_01.jpg"
-    ]
-  },
-  {
+    "id": "2026-nike-kfa-showcase",
+    "date": "2026-01-01",
     "year": "2026",
-    "title": "Nike × KFA Showcase",
+    "dateLabel": "2026",
+    "title": "PEACEMINUSONE x NIKE x KFA",
     "kind": "showcase",
     "location": "서울 · One Pulse",
-    "note": "나이키 × 피마원 × 대한축구협회 쇼케이스.",
+    "note": "나이키 × PEACEMINUSONE × 대한축구협회 쇼케이스.",
     "images": [
       "assets/exhibitions/2026_nike-kfa-showcase_01.jpg"
-    ]
+    ],
+    "captions": {}
   }
 ]
