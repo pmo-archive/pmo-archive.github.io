@@ -28,3 +28,13 @@
 - 빠진 신상 4개(닥터마틴 시아노 블랙, 긴팔 티 #3 블랙, 코튼 티 #5 블랙, 5패널 볼캡 #6 블랙) — 공식몰 사진 22장은 회사 컴퓨터 임시 폴더에 받아 둠(집에서는 공식몰 상품 페이지에서 다시 받으면 됨)
 - 주소를 Vercel 새 주소로 옮기기(운영자 선택) — astro.config.mjs의 site/base 변경 + Vercel에서 저장소 가져오기
 - 다 되면 공유 사이트 맨 아래 아카이브 링크 다시 달기(companion-entry-share f636f44 참고)
+
+## 제품 이름 확인 (2026-12-11 추가) — 인스타 원 게시물 보고 공식 이름으로
+예전 세션이 사진만 보고 이름을 지어 붙인 항목. 판매품이 아니면(이름 없는 연출 사진 등) 삭제한다 — 예: FOLDING STOOL BLACK(2019.4.24)은 판매품 아니라 삭제함.
+운영자 확인 끝: TIE-DYE T-SHIRT #1(블랙)·#2, 2023.8.3 → T-SHIRT
+- 2019.5.10 반다나 셔츠 블랙 — 라벨에 MIYAGIHIDETAKA, 협업 표시함. 공식 이름(#1 BLACK?) 확인 필요(2020.9.18 NAVY #1과 다른 색)
+- 2017.12.20 LOGO BALL CAP BLACK / BLUE — 콜레트 마지막 날(PMO💙COLETTE 2017.12.19 게시물 Bc6I4lgndjL) 무렵
+- 2017.8.9 CLEAR PVC BACKPACK · 2017.8.8 DAISY PHONE CASE SET · 2017.8.5 GOLD CHAIN NECKLACE (DSM)
+- 2017.1.19 KNIT BEANIE BLACK · 2017.1.18 OVERSIZED T-SHIRT WHITE · 날짜 없음 BLACK HOODIE
+- 2016.12.21 EARPHONES BLACK / BLACK GOLD · NECKBAND EARPHONES · 2016.12.7 TOTE BAG BLACK · 2016.11.8 PEACE PENDANT NECKLACE
+- 콜레트 반팔 후드 — 운영자가 있다고 함, 아직 못 찾음
