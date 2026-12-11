@@ -1,36 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import site from '../../data/site.json';
 
-// 시 형식 한 페이지. 줄 단위로 스크롤 등장.
+// 시 형식 한 페이지. 줄 단위로 스크롤 등장. 문구는 data/site.json (편집기 「페이지 문구」)
+const t = site.philosophy;
 const stanzas = [
-  {
-    word: 'PEACE',
-    line: '유토피아의 세계.',
-  },
-  {
-    word: 'MINUS',
-    line: '결핍된 현실.',
-  },
-  {
-    word: 'ONE',
-    line: '그 둘이 교차하는 한 점.',
-  },
+  { word: 'PEACE', line: t.peace },
+  { word: 'MINUS', line: t.minus },
+  { word: 'ONE', line: t.one },
 ];
 
-const poem = [
-  ['데이지 꽃잎 하나가 비어 있다.', '8시 방향.'],
-  ['완전한 평화에서 하나를 뺀 자리 —', '그 빈 자리가 이름이 된다.'],
-  ['그리드의 비어 있는 한 칸,', '공지 없는 발매,', 'NO SIGNAL.'],
-  ['비어 있음은 결핍이 아니라', '이상과 현실 사이의 거리.'],
-  ['이 아카이브는', '그 거리를 기록한다.'],
-];
+// 빈 줄로 연을 나누고, 줄바꿈으로 행을 나눈다
+const poem = t.poem
+  .split(/\n\s*\n/)
+  .map((st) => st.split('\n').map((l) => l.trim()).filter(Boolean))
+  .filter((st) => st.length);
 ---
 
 <Base title="Philosophy">
   <div class="ph">
     <h1 class="sr-only">Philosophy — peace minus one</h1>
     <header class="ph-head">
-      <p class="t-meta">philosophy</p>
+      <p class="t-meta">{t.head}</p>
     </header>
 
     {stanzas.map((s) => (
@@ -51,7 +42,7 @@ const poem = [
     </section>
 
     <footer class="ph-outro">
-      <p class="t-meta">peace, minus one</p>
+      <p class="t-meta">{t.outro}</p>
     </footer>
   </div>
 </Base>

@@ -31,3 +31,5 @@ data/exh_workflow.js
 data/audit_workflow.js
 data/audit_products.json
 _tmp/
+# 편집기 접속 열쇠 (폰 접속용, 저장소에 올리지 않음)
+.admin-key

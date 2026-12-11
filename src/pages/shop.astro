@@ -1,19 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import site from '../../data/site.json';
+
+const t = site.shop;
 ---
 
 <Base title="Shop">
   <!-- 실제 공식몰은 발매가 없을 때 의도적으로 NO SIGNAL 화면을 띄운다.
        그 문법을 그대로 번역: 비어 있음 자체가 디자인 -->
   <section class="closed">
-    <h1 class="t-xl closed-signal">NO SIGNAL</h1>
-    <p class="t-meta">drops are unannounced</p>
+    <h1 class="t-xl closed-signal">{t.signal}</h1>
+    <p class="t-meta">{t.sub}</p>
     <a
-      href="https://www.peaceminusone.com"
+      href={t.officialUrl}
       target="_blank"
       rel="noopener noreferrer"
       class="t-meta closed-official"
-    >official store ↗</a>
+    >{t.officialLabel}</a>
   </section>
 </Base>
 

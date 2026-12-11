@@ -3,11 +3,14 @@ import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import ArchiveCard from '../components/ArchiveCard.astro';
 import products from '../../data/products.json';
+import site from '../../data/site.json';
+
+const t = site.home;
 
 // 챕터 이미지 폴백: 파일을 넣으면 자동 반영, 없으면 다크 플레이스홀더
-const chapterImg = '2015_exhibition.jpg';
-const hasChapterImg = fs.existsSync(
-  new URL(`../../public/assets/chapters/${chapterImg}`, import.meta.url)
+const chapterImg = t.chapterImage;
+const hasChapterImg = !!chapterImg && fs.existsSync(
+  new URL(`../../public/${chapterImg}`, import.meta.url)
 );
 
 // 셀렉티드 아카이브: 최신 6개
@@ -23,7 +26,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <img src={`${base}/assets/brand/daisy.webp`} alt="" class="hero-daisy" />
       <img src={`${base}/assets/brand/logo.png`} alt="PEACEMINUSONE" class="hero-wordmark" />
     </h1>
-    <p class="t-meta hero-meta">unofficial archive — est. 2016</p>
+    <p class="t-meta hero-meta">{t.heroMeta}</p>
     <p class="t-meta hero-scroll">scroll <span class="hero-scroll-arrow">↓</span></p>
     <span class="hero-edge" aria-hidden="true"></span>
     <div class="hero-switch" aria-label="hero style — 비교용">
@@ -36,19 +39,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="chapter" aria-label="2015 exhibition chapter">
     <div class="chapter-media">
       {hasChapterImg
-        ? <img src={`${base}/assets/chapters/${chapterImg}`} alt="PEACEMINUSONE: Beyond the Stage, 2015" class="chapter-img" />
+        ? <img src={`${base}/${chapterImg}`} alt={`PEACEMINUSONE: ${t.chapterTitle}`} class="chapter-img" />
         : <div class="chapter-img chapter-placeholder" role="img" aria-label="2015 전시 이미지 자리"></div>}
     </div>
     <div class="chapter-caption">
-      <p class="t-meta chapter-year">2015 — before the brand</p>
-      <h2 class="t-xl chapter-title">Beyond the Stage</h2>
+      <p class="t-meta chapter-year">{t.chapterYear}</p>
+      <h2 class="t-xl chapter-title">{t.chapterTitle}</h2>
     </div>
   </section>
 
   <!-- ── 셀렉티드 아카이브 그리드 ──────────── -->
   <section class="selected">
     <header class="selected-head">
-      <p class="t-meta">selected records</p>
+      <p class="t-meta">{t.selectedLabel}</p>
     </header>
     <div class="selected-grid">
       {cells.map((p) => (
@@ -58,8 +61,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       ))}
     </div>
     <a href={`${base}/archive`} class="outro-link">
-      <span class="t-meta">records</span>
-      <span class="t-lg">browse the full archive →</span>
+      <span class="t-meta">{t.outroSmall}</span>
+      <span class="t-lg">{t.outroLink}</span>
     </a>
   </section>
 </Base>

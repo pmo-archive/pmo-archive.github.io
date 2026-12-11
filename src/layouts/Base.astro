@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs';
 import '../styles/global.css';
+import site from '../../data/site.json';
 
 interface Props {
   title?: string;
@@ -84,12 +85,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </main>
 
     <footer class="site-footer">
-      <p class="t-meta">unofficial fan archive — not affiliated with peaceminusone</p>
+      <p class="t-meta">{site.footer.line1}</p>
       <div class="mode-switch" aria-label="site mode">
         <button type="button" class="mode-opt" data-set-mode="aloof">aloof</button>
         <button type="button" class="mode-opt" data-set-mode="classic">classic</button>
       </div>
-      <p class="t-meta footer-year">personal study / portfolio only</p>
+      <p class="t-meta footer-year">{site.footer.line2}</p>
     </footer>
     <script is:inline>
       // 모드 토글 — 히어로·푸터 어디의 버튼이든 같은 키에 저장하고 새로고침

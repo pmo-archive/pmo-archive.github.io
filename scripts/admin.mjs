@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -13,6 +15,17 @@ const PARTNERS = path.join(ROOT, 'data', 'partners.json');
 const PAGE = path.join(ROOT, 'scripts', 'admin.html');
 const PORT = 4400;
 const CATS = ['outer', 'shirts', 'pants', 'shoes', 'cap', 'accessory'];
+
+// --lan: 같은 와이파이의 폰·다른 기기에서도 접속 가능. 이 PC 밖에서 들어오면 열쇠(.admin-key)가 있어야 한다.
+const LAN = process.argv.includes('--lan');
+const KEYFILE = path.join(ROOT, '.admin-key');
+if (!fs.existsSync(KEYFILE)) fs.writeFileSync(KEYFILE, crypto.randomBytes(12).toString('base64url'));
+const KEY = fs.readFileSync(KEYFILE, 'utf8').trim();
+const isLocal = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+const lanUrls = () => Object.values(os.networkInterfaces()).flat()
+  .filter((n) => n && n.family === 'IPv4' && !n.internal && /^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))\./.test(n.address))
+  .map((n) => `http://${n.address}:${PORT}/?key=${KEY}`);
+const cookieKey = (req) => (/(?:^|;\s*)pmo_key=([^;]+)/.exec(req.headers.cookie || '') || [])[1];
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const load = () => readJson(PRODUCTS);
@@ -77,6 +90,41 @@ function dropFiles(paths, P) {
   }
 }
 
+// 제품 말고 사이트의 나머지 데이터
+const COLLS = {
+  partners: path.join(ROOT, 'data', 'partners.json'),
+  timeline: path.join(ROOT, 'data', 'timeline.json'),
+  exhibitions: path.join(ROOT, 'data', 'exhibitions.json'),
+  site: path.join(ROOT, 'data', 'site.json'),
+};
+const MEDIA = path.join(ROOT, 'data', 'exhibition-media.json');
+const UPLOAD_DIRS = ['archive', 'exhibitions', 'chapters'];
+const TRACKED = ['data/products.json', 'data/partners.json', 'data/timeline.json', 'data/exhibitions.json', 'data/exhibition-media.json', 'data/site.json', 'public/assets/archive', 'public/assets/exhibitions', 'public/assets/chapters', 'README.md'];
+
+function checkColl(name, data) {
+  if (name === 'site') return data && typeof data === 'object' && !Array.isArray(data) ? null : '형식 오류';
+  if (!Array.isArray(data)) return '형식 오류';
+  if (name === 'partners') {
+    const seen = new Set();
+    for (const x of data) {
+      if (!/^[a-z0-9-]+$/.test(x.slug || '')) return `주소 이름은 영문 소문자·숫자·하이픈만 됩니다: ${x.slug || '(비어 있음)'}`;
+      if (seen.has(x.slug)) return `주소 이름이 겹칩니다: ${x.slug}`;
+      if (!x.name) return '이름이 비어 있는 협업이 있습니다';
+      seen.add(x.slug);
+    }
+  }
+  if (name === 'exhibitions') {
+    const seen = new Set();
+    for (const x of data) {
+      if (!/^[a-z0-9-]+$/.test(x.id || '')) return `ID는 영문 소문자·숫자·하이픈만 됩니다: ${x.id || '(비어 있음)'}`;
+      if (seen.has(x.id)) return `ID가 겹칩니다: ${x.id}`;
+      if (x.date && !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) return `날짜 형식 오류: ${x.title}`;
+      seen.add(x.id);
+    }
+  }
+  return null;
+}
+
 const run = (cmd, args) => new Promise((res) => execFile(cmd, args, { cwd: ROOT, windowsHide: true }, (err, out, errOut) => res({ ok: !err, out: (out || '') + (errOut || '') })));
 
 async function body(req) {
@@ -97,6 +145,15 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const p = decodeURIComponent(url.pathname);
 
+    // 이 PC가 아닌 곳에서 오면 열쇠 확인
+    if (!isLocal(req)) {
+      if (url.searchParams.get('key') === KEY) {
+        res.writeHead(302, { 'Set-Cookie': `pmo_key=${KEY}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict`, Location: '/' });
+        return res.end();
+      }
+      if (cookieKey(req) !== KEY) return send(res, 401, '<meta name="viewport" content="width=device-width"><p style="font:16px sans-serif;padding:24px">PC 편집기 화면의 「폰에서 열기」 주소로 들어와 주세요.</p>', 'text/html; charset=utf-8');
+    }
+
     if (req.method === 'GET' && p === '/') return send(res, 200, fs.readFileSync(PAGE, 'utf8'), 'text/html; charset=utf-8');
 
     if (req.method === 'GET' && p.startsWith('/assets/')) {
@@ -108,7 +165,7 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && p === '/api/data') {
       const partners = fs.existsSync(PARTNERS) ? readJson(PARTNERS).map((x) => ({ slug: x.slug, name: x.name })) : [];
-      return send(res, 200, { products: load(), partners, categories: CATS });
+      return send(res, 200, { products: load(), partners, categories: CATS, phone: LAN && isLocal(req) ? lanUrls() : [] });
     }
 
     // 제품 저장 (수정/새로 만들기)
@@ -164,10 +221,60 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { image: rel });
     }
 
+    // 협업·타임라인·전시·페이지 문구
+    const cm = /^\/api\/coll\/(\w+)$/.exec(p);
+    if (cm && COLLS[cm[1]]) {
+      const name = cm[1], file = COLLS[name];
+      if (req.method === 'GET') return send(res, 200, readJson(file));
+      if (req.method === 'POST') {
+        const { data } = await body(req);
+        const err = checkColl(name, data);
+        if (err) return send(res, 400, { error: err });
+        if (name === 'exhibitions') {
+          // 뺀 전시 사진은 파일과 크기 기록도 지운다
+          const before = readJson(file).flatMap((e) => e.images || []);
+          const after = new Set(data.flatMap((e) => e.images || []));
+          const media = fs.existsSync(MEDIA) ? readJson(MEDIA) : {};
+          for (const rel of before) {
+            if (after.has(rel)) continue;
+            const f = path.normalize(path.join(PUBLIC, rel));
+            if (f.startsWith(path.join(PUBLIC, 'assets', 'exhibitions') + path.sep) && fs.existsSync(f)) fs.unlinkSync(f);
+            delete media[rel.split('/').pop()];
+          }
+          fs.writeFileSync(MEDIA, JSON.stringify(media, null, 2) + '\n');
+        }
+        fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+        return send(res, 200, { ok: true });
+      }
+    }
+
+    // 협업 대표 사진·타임라인·전시 사진 올리기
+    if (req.method === 'POST' && p === '/api/upload-file') {
+      const { dir, name, dataUrl } = await body(req);
+      if (!UPLOAD_DIRS.includes(dir)) return send(res, 400, { error: '올릴 수 없는 위치입니다' });
+      const stem = String(name || 'image').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'image';
+      const folder = path.join(PUBLIC, 'assets', dir);
+      fs.mkdirSync(folder, { recursive: true });
+      let file = `${stem}.jpg`;
+      for (let n = 2; fs.existsSync(path.join(folder, file)); n++) file = `${stem}_${n}.jpg`;
+      const { default: sharp } = await import('sharp');
+      const buf = Buffer.from(String(dataUrl).replace(/^data:[^,]+,/, ''), 'base64');
+      const width = dir === 'archive' ? 1080 : 2000;
+      const info = await sharp(buf).rotate().resize({ width, withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 85, mozjpeg: true }).toFile(path.join(folder, file));
+      if (dir === 'exhibitions') {
+        const media = fs.existsSync(MEDIA) ? readJson(MEDIA) : {};
+        media[file] = { w: info.width, h: info.height };
+        fs.writeFileSync(MEDIA, JSON.stringify(media, null, 2) + '\n');
+      }
+      return send(res, 200, { image: `assets/${dir}/${file}` });
+    }
+
     // 변경 사항 확인
     if (req.method === 'GET' && p === '/api/status') {
-      const r = await run('git', ['status', '--porcelain', '--', 'data/products.json', 'public/assets/archive', 'README.md']);
-      const lines = r.out.split('\n').filter(Boolean);
+      // 내용이 실제로 바뀐 파일만 센다 (줄바꿈 문자만 다른 건 제외)
+      const a = await run('git', ['diff', '--name-only', 'HEAD', '--', ...TRACKED]);
+      const b = await run('git', ['ls-files', '--others', '--exclude-standard', '--', ...TRACKED]);
+      const lines = [...new Set((a.out + '\n' + b.out).split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('warning:')))];
       return send(res, 200, { changed: lines.length });
     }
 
@@ -176,7 +283,7 @@ const server = http.createServer(async (req, res) => {
       const { message } = await body(req);
       const log = [];
       const step = async (args) => { const r = await run('git', args); log.push(`$ git ${args.join(' ')}\n${r.out}`); return r.ok; };
-      await step(['add', '-A', '--', 'data/products.json', 'public/assets/archive', 'README.md']);
+      await step(['add', '-A', '--', ...TRACKED]);
       const msg = (message || '').trim() || '편집기에서 수정';
       if (!(await step(['commit', '-m', msg]))) return send(res, 200, { ok: false, log: log.join('\n') + '\n(올릴 변경 사항이 없습니다)' });
       if (!(await step(['pull', '--rebase', '--autostash']))) return send(res, 200, { ok: false, log: log.join('\n') });
@@ -190,4 +297,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log(`PMO 편집기: http://localhost:${PORT}`));
+server.listen(PORT, LAN ? '0.0.0.0' : '127.0.0.1', () => {
+  console.log(`PMO 편집기: http://localhost:${PORT}`);
+  if (LAN) console.log(`폰 접속 주소는 PC 편집기 화면의 「폰에서 열기」 버튼에 있습니다 (${lanUrls().length}개)`);
+});

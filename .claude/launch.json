@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 4321
+    },
+    {
+      "name": "pmo-admin",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/admin.mjs"],
+      "port": 4400
     }
   ]
 }
