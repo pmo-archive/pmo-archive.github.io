@@ -11,17 +11,26 @@ const rows = partners
     const items = products.filter((p) => p.partner === pt.slug).sort((a, b) => b.year - a.year);
     const years = [...new Set(items.map((p) => p.year))].sort((a, b) => a - b);
     const coverProduct = (pt.cover && items.find((p) => p.id === pt.cover)) || items[0];
+    // 첫 협업 시점: 날짜가 있으면 가장 이른 날짜, 없으면 그 해
+    const firstDate = items
+      .filter((p) => p.year === years[0])
+      .map((p) => p.date || `${p.year}-12-31`)
+      .sort()[0];
     return {
       ...pt,
       count: items.length,
       first: years[0],
       last: years[years.length - 1],
+      firstDate,
       cover: coverProduct?.images?.[0],
     };
   })
   .filter((r) => r.count > 0)
-  // 최근 협업이 먼저, 같은 해면 규모 순
-  .sort((a, b) => b.last - a.last || b.count - a.count);
+  // 시간순: 첫 협업이 최근인 파트너가 먼저 (아카이브와 같은 방향)
+  .sort((a, b) => (b.firstDate ?? '').localeCompare(a.firstDate ?? '') || b.count - a.count);
+
+// 첫 협업 연도별로 묶기
+const groups = [...new Set(rows.map((r) => r.first))].map((y) => ({ year: y, rows: rows.filter((r) => r.first === y) }));
 
 const total = rows.reduce((s, r) => s + r.count, 0);
 const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}`);
@@ -34,24 +43,29 @@ const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}
       <h1 class="t-xl">협업</h1>
     </header>
 
-    <ul class="partner-grid" role="list">
-      {rows.map((r) => (
-        <li>
-          <a class="partner" href={`${base}/collab/${r.slug}`}>
-            <div class="partner-media">
-              {r.cover && <img src={`${base}/${r.cover}`} alt="" loading="lazy" />}
-            </div>
-            <div class="partner-meta">
-              <p class="partner-name">{r.name}</p>
-              <p class="t-meta partner-sub">
-                <span>{span(r)}</span>
-                <span class="partner-count">{r.count}</span>
-              </p>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {groups.map((g) => (
+      <section class="collab-year">
+        <h2 class="t-meta collab-year-label">{g.year}</h2>
+        <ul class="partner-grid" role="list">
+          {g.rows.map((r) => (
+            <li>
+              <a class="partner" href={`${base}/collab/${r.slug}`}>
+                <div class="partner-media">
+                  {r.cover && <img src={`${base}/${r.cover}`} alt="" loading="lazy" />}
+                </div>
+                <div class="partner-meta">
+                  <p class="partner-name">{r.name}</p>
+                  <p class="t-meta partner-sub">
+                    <span>{span(r)}</span>
+                    <span class="partner-count">{r.count}</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </section>
 </Base>
 
@@ -69,6 +83,21 @@ const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}
     gap: var(--space-1);
     border-bottom: 1px solid var(--line);
     padding-bottom: var(--space-2);
+  }
+
+  .collab-year {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .collab-year + .collab-year {
+    margin-top: var(--space-3);
+  }
+
+  .collab-year-label {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .partner-grid {
