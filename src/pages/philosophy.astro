@@ -15,9 +15,12 @@ const poem = t.poem
   .split(/\n\s*\n/)
   .map((st) => st.split('\n').map((l) => l.trim()).filter(Boolean))
   .filter((st) => st.length);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Base title="Philosophy">
+  <!-- 배경 데이지: 화면에 고정, 글은 그 위로 스크롤 -->
+  <img src={`${base}/assets/brand/daisy.webp`} alt="" aria-hidden="true" class="ph-daisy" />
   <div class="ph">
     <h1 class="sr-only">Philosophy — peace minus one</h1>
     <header class="ph-head">
@@ -56,7 +59,22 @@ const poem = t.poem
 </Base>
 
 <style>
+  .ph-daisy {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(78vmin, 680px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0.14;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
   .ph {
+    position: relative;
+    z-index: 1;
     padding: calc(var(--header-h) + var(--space-4)) var(--gutter) var(--space-5);
     max-width: 56rem;
     margin-inline: auto;
