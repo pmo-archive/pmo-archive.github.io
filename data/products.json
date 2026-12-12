@@ -5671,10 +5671,21 @@
     "year": 2016,
     "date": "2016-10-04",
     "category": "shirts",
-    "title": "PMO®➖COTTON T-SHIRT #1",
+    "title": "PMO®➖COTTON T-SHIRT #1 BLACK",
     "caption": "",
     "images": [
       "assets/archive/2016_shirts_cotton-t-shirt.jpg"
+    ]
+  },
+  {
+    "id": "2016_shirts_cotton-t-shirt-1-white",
+    "year": 2016,
+    "date": "2016-10-04",
+    "category": "shirts",
+    "title": "PMO®➖COTTON T-SHIRT #1 WHITE",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_shirts_cotton-t-shirt-1-white.jpg"
     ]
   },
   {
@@ -5682,10 +5693,32 @@
     "year": 2016,
     "date": "2016-10-02",
     "category": "cap",
-    "title": "PMO®➖SHOELACE CAP #1",
+    "title": "PMO®➖SHOELACE CAP #1 BLACK",
     "caption": "",
     "images": [
       "assets/archive/2016_cap_shoelace-cap.jpg"
+    ]
+  },
+  {
+    "id": "2016_cap_shoelace-cap-1-red",
+    "year": 2016,
+    "date": "2016-10-02",
+    "category": "cap",
+    "title": "PMO®➖SHOELACE CAP #1 RED",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_cap_shoelace-cap-1-red.jpg"
+    ]
+  },
+  {
+    "id": "2016_cap_shoelace-cap-1-white",
+    "year": 2016,
+    "date": "2016-10-02",
+    "category": "cap",
+    "title": "PMO®➖SHOELACE CAP #1 WHITE",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_cap_shoelace-cap-1-white.jpg"
     ]
   },
   {
@@ -5693,10 +5726,32 @@
     "year": 2016,
     "date": "2016-10-01",
     "category": "cap",
-    "title": "PMO®➖COTTON CAP #1",
+    "title": "PMO®➖COTTON CAP #1 WHITE",
     "caption": "",
     "images": [
       "assets/archive/2016_cap_cotton-cap.jpg"
+    ]
+  },
+  {
+    "id": "2016_cap_cotton-cap-1-black",
+    "year": 2016,
+    "date": "2016-10-01",
+    "category": "cap",
+    "title": "PMO®➖COTTON CAP #1 BLACK",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_cap_cotton-cap-1-black.jpg"
+    ]
+  },
+  {
+    "id": "2016_accessory_bulldog-clip-1",
+    "year": 2016,
+    "date": "2016-10-01",
+    "category": "accessory",
+    "title": "PMO®➖BULLDOG CLIP #1",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_accessory_bulldog-clip-1.jpg"
     ]
   }
 ]
