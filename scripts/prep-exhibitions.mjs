@@ -86,8 +86,14 @@ function measure(data, w, h, ch) {
   return { top, bot, left, right };
 }
 
+/** 검은 바탕 공지 그래픽 — 여백이 디자인의 일부라 자르지 않는다 */
+const NO_TRIM = new Set([
+  '2018_jeju-popup_02.jpg',
+]);
+
 /** 대칭인 축만 채택 + 얇은 테두리는 항상 채택 (FORCE_TRIM 파일은 측정값 그대로) */
 function decide(m, w, h, file) {
+  if (NO_TRIM.has(file)) return { top: 0, bot: 0, left: 0, right: 0 };
   if (FORCE_TRIM.has(file)) {
     const t = { top: m.top, bot: m.bot, left: m.left, right: m.right };
     if (h - t.top - t.bot < MIN_EDGE) { t.top = 0; t.bot = 0; }

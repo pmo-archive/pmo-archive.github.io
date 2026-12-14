@@ -1,14 +1,19 @@
 [
   {
     "id": "2017-paris-exhibition",
-    "date": "2017-01-20",
+    "date": "2017-01-22",
     "year": "2017",
-    "dateLabel": "2017.1",
+    "dateLabel": "2017.1.22 – 1.25",
     "title": "PEACEMINUSONE EXHIBITION",
     "kind": "exhibition",
-    "location": "갤러리 프랑크 엘바즈, 파리",
+    "location": "갤러리 프랑크 엘바즈, 66 rue de Turenne · 파리",
     "note": "PEACEMINUSONE 파리 단독 전시.",
-    "images": [],
+    "images": [
+      "assets/exhibitions/2017_paris-exhibition_01.jpg",
+      "assets/exhibitions/2017_paris-exhibition_02.jpg",
+      "assets/exhibitions/2017_paris-exhibition_03.jpg",
+      "assets/exhibitions/2017_paris-exhibition_04.jpg"
+    ],
     "captions": {}
   },
   {
@@ -20,43 +25,68 @@
     "kind": "popup",
     "location": "배오개 다리 근처, 종로 · 서울",
     "note": "PEACEMINUSONE 서울 팝업스토어.",
-    "images": [],
+    "images": [
+      "assets/exhibitions/2017_seoul-popup_01.jpg",
+      "assets/exhibitions/2017_seoul-popup_02.jpg",
+      "assets/exhibitions/2017_seoul-popup_03.jpg"
+    ],
     "captions": {}
   },
   {
     "id": "2017-miami-alchemist",
-    "date": "2017-07-25",
+    "date": "2017-07-24",
     "year": "2017",
-    "dateLabel": "2017.7.25 – 7.30",
+    "dateLabel": "2017.7.24 – 7.30",
     "title": "PEACEMINUSONE x ALCHEMIST",
     "kind": "popup",
     "location": "Alchemist, 1111 Lincoln Rd · 마이애미 비치",
     "note": "PEACEMINUSONE × 알케미스트 마이애미 팝업스토어.",
-    "images": [],
+    "images": [
+      "assets/exhibitions/2017_miami-alchemist_01.jpg"
+    ],
     "captions": {}
   },
   {
-    "id": "2017-osaka-hongkong",
-    "date": "2017-08-01",
+    "id": "2017-osaka-popup",
+    "date": "2017-08-19",
     "year": "2017",
-    "dateLabel": "2017",
+    "dateLabel": "2017.8.19 – 8.23",
     "title": "PEACEMINUSONE POP-UP STORE",
     "kind": "popup",
-    "location": "오사카 · 홍콩",
-    "note": "PEACEMINUSONE 오사카 · 홍콩 팝업스토어.",
-    "images": [],
+    "location": "오사카",
+    "note": "PEACEMINUSONE 오사카 팝업스토어.",
+    "images": [
+      "assets/exhibitions/2017_osaka-popup_01.jpg"
+    ],
+    "captions": {}
+  },
+  {
+    "id": "2017-hongkong-popup",
+    "date": "2017-08-21",
+    "year": "2017",
+    "dateLabel": "2017.8",
+    "title": "PEACEMINUSONE POP-UP STORE",
+    "kind": "popup",
+    "location": "홍콩",
+    "note": "PEACEMINUSONE 홍콩 팝업스토어.",
+    "images": [
+      "assets/exhibitions/2017_hongkong-popup_01.jpg"
+    ],
     "captions": {}
   },
   {
     "id": "2018-jeju-popup",
     "date": "2018-03-30",
     "year": "2018",
-    "dateLabel": "2018.3.30 –",
+    "dateLabel": "2018.3.30 – 4.22",
     "title": "PEACEMINUSONE POP-UP STORE",
     "kind": "popup",
-    "location": "제주",
+    "location": "AC.III.T, 제주신화월드 · 제주",
     "note": "PEACEMINUSONE 제주 팝업스토어.",
-    "images": [],
+    "images": [
+      "assets/exhibitions/2018_jeju-popup_01.jpg",
+      "assets/exhibitions/2018_jeju-popup_02.jpg"
+    ],
     "captions": {}
   },
   {
