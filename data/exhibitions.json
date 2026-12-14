@@ -7,7 +7,7 @@
     "title": "PEACEMINUSONE EXHIBITION",
     "kind": "exhibition",
     "location": "갤러리 프랑크 엘바즈, 66 rue de Turenne · 파리",
-    "note": "PEACEMINUSONE 파리 단독 전시.",
+    "note": "",
     "images": [
       "assets/exhibitions/2017_paris-exhibition_01.jpg",
       "assets/exhibitions/2017_paris-exhibition_02.jpg",
@@ -24,7 +24,7 @@
     "title": "PEACEMINUSONE POP-UP STORE",
     "kind": "popup",
     "location": "배오개 다리 근처, 종로 · 서울",
-    "note": "PEACEMINUSONE 서울 팝업스토어.",
+    "note": "",
     "images": [
       "assets/exhibitions/2017_seoul-popup_01.jpg",
       "assets/exhibitions/2017_seoul-popup_02.jpg",
@@ -40,7 +40,7 @@
     "title": "PEACEMINUSONE x ALCHEMIST",
     "kind": "popup",
     "location": "Alchemist, 1111 Lincoln Rd · 마이애미 비치",
-    "note": "PEACEMINUSONE × 알케미스트 마이애미 팝업스토어.",
+    "note": "",
     "images": [
       "assets/exhibitions/2017_miami-alchemist_01.jpg"
     ],
@@ -54,7 +54,7 @@
     "title": "PEACEMINUSONE POP-UP STORE",
     "kind": "popup",
     "location": "오사카",
-    "note": "PEACEMINUSONE 오사카 팝업스토어.",
+    "note": "",
     "images": [
       "assets/exhibitions/2017_osaka-popup_01.jpg"
     ],
@@ -62,13 +62,13 @@
   },
   {
     "id": "2017-hongkong-popup",
-    "date": "2017-08-21",
+    "date": "2017-08-25",
     "year": "2017",
-    "dateLabel": "2017.8",
+    "dateLabel": "2017.8.25 – 9.1",
     "title": "PEACEMINUSONE POP-UP STORE",
     "kind": "popup",
-    "location": "홍콩",
-    "note": "PEACEMINUSONE 홍콩 팝업스토어.",
+    "location": "普慶坊 20號 · 大安臺 9號, 상환 · 홍콩",
+    "note": "",
     "images": [
       "assets/exhibitions/2017_hongkong-popup_01.jpg"
     ],
@@ -81,8 +81,8 @@
     "dateLabel": "2018.3.30 – 4.22",
     "title": "PEACEMINUSONE POP-UP STORE",
     "kind": "popup",
-    "location": "AC.III.T, 제주신화월드 · 제주",
-    "note": "PEACEMINUSONE 제주 팝업스토어.",
+    "location": "AC.III.T (YG 리퍼블리크), 제주신화월드 · 제주",
+    "note": "",
     "images": [
       "assets/exhibitions/2018_jeju-popup_01.jpg",
       "assets/exhibitions/2018_jeju-popup_02.jpg"
@@ -91,13 +91,13 @@
   },
   {
     "id": "2026-nike-kfa-showcase",
-    "date": "2026-01-01",
+    "date": "2026-05-30",
     "year": "2026",
-    "dateLabel": "2026",
+    "dateLabel": "2026.5.30 – 5.31",
     "title": "PEACEMINUSONE x NIKE x KFA",
     "kind": "showcase",
-    "location": "서울 · One Pulse",
-    "note": "나이키 × PEACEMINUSONE × 대한축구협회 쇼케이스.",
+    "location": "63스카이피크닉 · 서울",
+    "note": "",
     "images": [
       "assets/exhibitions/2026_nike-kfa-showcase_01.jpg"
     ],

@@ -530,7 +530,7 @@
     "date": "2026-10-13",
     "category": "accessory",
     "partner": "frederic-malle",
-    "title": "PMO® X MUSC RAVAGEUR (2026 LIMITED EDITION)",
+    "title": "PMO® X FRÉDÉRIC MALLE MUSC RAVAGEUR (2026 LIMITED EDITION)",
     "caption": "",
     "images": [
       "assets/archive/2026_accessory_musc-ravageur-x-2026-limited-edition.jpg"
@@ -987,7 +987,7 @@
     "date": "2026-02-05",
     "category": "accessory",
     "partner": "bang-olufsen",
-    "title": "PMO® X BANG & OLUFSEN DAISY HEADPHONES",
+    "title": "PMO® X BANG & OLUFSEN BEOPLAY H100",
     "caption": "",
     "images": [
       "assets/archive/2026_accessory_daisy-headphones-bang-olufsen.jpg",
@@ -1104,7 +1104,7 @@
     "date": "2025-06-19",
     "category": "accessory",
     "partner": "jacob-co",
-    "title": "PMO® X JACOB & CO.",
+    "title": "PMO® X JACOB & CO. PENDANT",
     "caption": "",
     "images": [
       "assets/archive/2025_accessory_jacob-co-x.jpg",
@@ -1167,7 +1167,7 @@
     "date": "2024-04-11",
     "category": "accessory",
     "partner": "frederic-malle",
-    "title": "PMO® X MUSC RAVAGEUR",
+    "title": "PMO® X FRÉDÉRIC MALLE MUSC RAVAGEUR",
     "caption": "",
     "images": [
       "assets/archive/2024_accessory_musc-ravageur.jpg"
@@ -4975,12 +4975,11 @@
     ]
   },
   {
-    "id": "2017_accessory_x-colette",
+    "id": "2017_accessory_lanyard",
     "year": 2017,
-    "date": "2017-11-25",
+    "date": "2017-11-15",
     "category": "accessory",
-    "partner": "colette",
-    "title": "PMO® X COLETTE",
+    "title": "PMO®➖LANYARD",
     "caption": "",
     "images": [
       "assets/archive/2017_accessory_x-colette.jpg",
@@ -5752,6 +5751,42 @@
     "caption": "",
     "images": [
       "assets/archive/2016_accessory_bulldog-clip-1.jpg"
+    ]
+  },
+  {
+    "id": "2016_shirts_x-colette-hoodie-white",
+    "year": 2016,
+    "date": "2016-01-24",
+    "category": "shirts",
+    "partner": "colette",
+    "title": "PMO® X COLETTE HOODIE WHITE",
+    "caption": "",
+    "images": [
+      "assets/archive/2016_shirts_x-colette-hoodie-white.jpg"
+    ]
+  },
+  {
+    "id": "2025_accessory_cu-highball",
+    "year": 2025,
+    "date": "2025-04-28",
+    "category": "accessory",
+    "partner": "cu",
+    "title": "PMO® X CU HIGHBALL",
+    "caption": "",
+    "images": [
+      "assets/archive/2025_accessory_cu-highball.jpg"
+    ]
+  },
+  {
+    "id": "2025_accessory_cu-red-highball",
+    "year": 2025,
+    "date": "2025-05-25",
+    "category": "accessory",
+    "partner": "cu",
+    "title": "PMO® X CU RED HIGHBALL",
+    "caption": "",
+    "images": [
+      "assets/archive/2025_accessory_cu-red-highball.jpg"
     ]
   }
 ]

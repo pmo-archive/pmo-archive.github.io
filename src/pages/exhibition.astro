@@ -124,15 +124,9 @@ const kinds = [...new Set(events.map((e) => e.kind))];
       {events.map((e, ei) => (
         <section class="event" id={e.id}>
           <div class="event-head">
-            <p class="t-meta event-meta">{e.dateLabel ?? e.year} · {e.kind}</p>
+            <p class="t-meta event-meta">{e.dateLabel ?? e.year}</p>
             <h2 class="t-lg event-title">{e.title}</h2>
             <p class="event-loc">{e.location}</p>
-            {e.note && <p class="event-note t-serif-i">{e.note}</p>}
-            {e.images.length > 0 && (
-              <p class="t-meta event-n">
-                {e.images.length} {e.images.length > 1 ? 'images' : 'image'}
-              </p>
-            )}
           </div>
 
           {/* 넓은 화면과 좁은 화면은 한 줄에 담는 장수가 달라야 한다.

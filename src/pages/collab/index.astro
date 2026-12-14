@@ -32,15 +32,13 @@ const rows = partners
 // 첫 협업 연도별로 묶기
 const groups = [...new Set(rows.map((r) => r.first))].map((y) => ({ year: y, rows: rows.filter((r) => r.first === y) }));
 
-const total = rows.reduce((s, r) => s + r.count, 0);
 const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}`);
 ---
 
 <Base title="Collab" description="PEACEMINUSONE 협업 아카이브 — 파트너별로 모아 본 기록.">
   <section class="collab">
     <header class="collab-head">
-      <p class="t-meta">collab — {rows.length} partners · {total} records</p>
-      <h1 class="t-xl">협업</h1>
+      <h1 class="collab-title">Collab</h1>
     </header>
 
     {groups.map((g) => (
@@ -70,6 +68,7 @@ const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}
 </Base>
 
 <style>
+  .collab-title { font-size: clamp(3.5rem, 12vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 500; }
   .collab {
     padding: calc(var(--header-h) + var(--space-4)) var(--gutter) var(--space-5);
     display: flex;

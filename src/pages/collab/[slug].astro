@@ -25,7 +25,7 @@ const span = years.length > 1 ? `${years[years.length - 1]}–${years[0]}` : `${
     <a href={`${base}/collab`} class="t-meta back">← collab</a>
 
     <header class="partner-head">
-      <p class="t-meta">peaceminusone × · {span} · {items.length} records</p>
+      <p class="t-meta">{span}</p>
       <h1 class="t-xl partner-title">{partner.name}</h1>
       {partner.note && <p class="partner-note">{partner.note}</p>}
     </header>
