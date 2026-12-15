@@ -25,7 +25,7 @@ type Shot = { src: string; file: string; w: number; h: number; ar: number };
 const TARGET = 3.2; // 데스크톱: 한 줄 ≈ 사진 3장
 const TARGET_SM = 1.6; // 모바일: 한 줄 ≈ 사진 2장 (안 그러면 썸네일이 70px까지 작아진다)
 function packRows(images: Shot[], TARGET: number) {
-  const rows: { items: Shot[]; sum: number; full: boolean }[] = [];
+  const rows: { items: Shot[]; sum: number; full: boolean; crop?: boolean }[] = [];
   let cur: Shot[] = [];
   let sum = 0;
   for (const im of images) {
@@ -50,8 +50,9 @@ function packRows(images: Shot[], TARGET: number) {
       // 거의 다 찬 마지막 줄은 그냥 채우고, 헐거우면 늘리지 않고 왼쪽 정렬로 둔다.
       // 마지막에 한 장만 남으면 폭 가득 크게 (마무리 사진으로 페이지를 채움).
       // 2장 이상이라도 비율 합이 줄의 60% 이상이면 폭을 채워 조금 크게 마무리 (예: 가로 1 + 세로 1)
-      // 세로 사진이어도 가로 폭을 채운다 (잘라내지 않고 원래 비율 그대로)
-      rows.push({ items: cur, sum, full: cur.length === 1 || sum >= TARGET * 0.6 });
+      // 마지막 한 장이 세로 사진이면: 가로는 꽉 채우되 정사각형으로 보이게 위쪽을 잘라 너무 길어지지 않게 (크게 보기에선 원본 전체)
+      if (cur.length === 1 && cur[0].ar < 1) rows.push({ items: cur, sum: 1, full: true, crop: true });
+      else rows.push({ items: cur, sum, full: cur.length === 1 || sum >= TARGET * 0.6 });
     }
   }
   return rows;
@@ -173,7 +174,7 @@ const kinds = [...new Set(events.map((e) => e.kind))];
             <div class:list={['gal', variant.cls, { solo: e.images.length === 1 }]}>
               {variant.rows.map((row) => (
                 <div
-                  class:list={['row', { partial: !row.full }]}
+                  class:list={['row', { partial: !row.full, crop: row.crop }]}
                   style={
                     e.images.length === 1
                       ? undefined
@@ -343,7 +344,9 @@ const kinds = [...new Set(events.map((e) => e.kind))];
     flex: 0 0 auto;
     width: auto;
   }
-  .row.partial .shot-btn { width: auto; }  .row.partial .shot img {
+  .row.partial .shot-btn { width: auto; }
+  /* 세로 마지막 한 장: 위쪽을 잘라 아래(글씨·바닥 쪽)를 남긴다 */
+  .row.crop .shot img { object-fit: cover; object-position: center bottom; }  .row.partial .shot img {
     width: auto;
     height: 100%;
     object-fit: contain;
