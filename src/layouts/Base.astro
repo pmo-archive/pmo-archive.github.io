@@ -93,6 +93,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
       {site.footer.line2 && <p class="t-meta footer-year">{site.footer.line2}</p>}
       {site.footer.credit && <p class="t-meta footer-credit">{site.footer.credit}</p>}
+      {site.footer.notice && <p class="footer-notice">{site.footer.notice}</p>}
     </footer>
     <script is:inline>
       // 모드 토글 — 히어로·푸터 어디의 버튼이든 같은 키에 저장하고 새로고침
@@ -189,6 +190,18 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     color: var(--faint);
     text-transform: none;
     padding-top: var(--space-2);
+  }
+
+  /* 맨 아래 — 비공식 고지문(한글, 대문자 변환 없이 작게) */
+  .footer-notice {
+    flex-basis: 100%;
+    margin: 0;
+    text-align: center;
+    color: var(--faint);
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0;
+    word-break: keep-all;
   }
 
   /* 모드 토글(푸터) — 결정용, 존재감 낮게 */
