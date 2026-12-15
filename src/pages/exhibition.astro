@@ -47,8 +47,9 @@ function packRows(images: Shot[], TARGET: number) {
       prev.items.push(cur[0]);
       prev.sum += cur[0].ar;
     } else {
-      // 거의 다 찬 마지막 줄은 그냥 채우고, 헐거우면 늘리지 않고 왼쪽 정렬로 둔다
-      rows.push({ items: cur, sum, full: sum >= TARGET * 0.85 });
+      // 거의 다 찬 마지막 줄은 그냥 채우고, 헐거우면 늘리지 않고 왼쪽 정렬로 둔다.
+      // 마지막에 한 장만 남으면 폭 가득 크게 (마무리 사진으로 페이지를 채움)
+      rows.push({ items: cur, sum, full: cur.length === 1 || sum >= TARGET * 0.85 });
     }
   }
   return rows;
