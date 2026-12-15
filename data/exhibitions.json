@@ -157,6 +157,40 @@
     }
   },
   {
+    "id": "2017-vogue-korea-popup",
+    "date": "2017-10-20",
+    "year": "2017",
+    "dateLabel": "2017.10.20 – 10.21",
+    "title": "PEACEMINUSONE x VOGUE KOREA",
+    "kind": "popup",
+    "location": "두타몰 지하주차장, 동대문 · 서울",
+    "note": "",
+    "images": [
+      "assets/exhibitions/2017-vogue-korea-popup-01.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-02.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-03.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-04.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-05.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-06.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-07.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-08.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-09.jpg",
+      "assets/exhibitions/2017-vogue-korea-popup-10.jpg"
+    ],
+    "captions": {
+      "2017-vogue-korea-popup-01.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-02.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-03.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-04.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-05.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-06.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-07.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-08.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-09.jpg": "photo: Hypebeast",
+      "2017-vogue-korea-popup-10.jpg": "photo: Hypebeast"
+    }
+  },
+  {
     "id": "2018-jeju-popup",
     "date": "2018-03-30",
     "year": "2018",
