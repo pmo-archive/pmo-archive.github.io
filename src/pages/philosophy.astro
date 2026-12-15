@@ -24,7 +24,41 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="ph">
     <h1 class="sr-only">Philosophy — peace minus one</h1>
     <header class="ph-head">
-      <p class="t-meta">{t.head}</p>
+      <!-- 다른 페이지 제목과 같은 로고 스타일. P·S·O·I는 로고 글자에 수치 맞춤(P 3.2% · S 5.9% · O 2.1%), H·L·Y는 같은 규칙.
+           마지막 Y가 사선이라 가로줄 오른쪽 끝은 Y 오른팔 사선에 맞춰 비스듬히 자름 -->
+      <div class="ph-title" aria-hidden="true">
+        <!-- H는 가로획이 가로줄에 묻혀 "II"로 읽히기 쉬움 → 폭 36(속 공간 26)으로 넓히고 옆 간격은 10~13.7로 좁힘 -->
+        <svg class="ph-word-svg" viewBox="0 0 372.51 39.38" fill="currentColor" fill-rule="evenodd">
+          <!-- P -->
+          <path d="M0 0H10.28A11.47 11.47 0 0 1 10.28 22.94H0ZM0 4.565H10.14A6.91 6.28 0 0 1 10.14 17.13H0Z" />
+          <path d="M0 0H4.95V39.38H0Z" />
+          <!-- H -->
+          <path d="M31.75 0H36.7V39.38H31.75Z" />
+          <path d="M62.8 0H67.75V39.38H62.8Z" />
+          <!-- I -->
+          <path d="M81.45 0H86.4V39.38H81.45Z" />
+          <!-- L -->
+          <path d="M102.1 0H107.05V34.815H120.1V39.38H102.1Z" />
+          <!-- O -->
+          <path d="M123.1 19.74A20.72 20.62 0 1 0 164.54 19.74A20.72 20.62 0 1 0 123.1 19.74ZM128.1 19.74A15.72 15.94 0 1 0 159.54 19.74A15.72 15.94 0 1 0 128.1 19.74Z" />
+          <!-- S -->
+          <path d="M194.75 6.68A8.84 8.05 0 1 0 186.39 17.34L185.84 19.27A9.9 9.35 0 1 1 175.94 28.62" fill="none" stroke="currentColor" stroke-width="4.8" />
+          <!-- O -->
+          <path d="M207.14 19.74A20.72 20.62 0 1 0 248.58 19.74A20.72 20.62 0 1 0 207.14 19.74ZM212.14 19.74A15.72 15.94 0 1 0 243.58 19.74A15.72 15.94 0 1 0 212.14 19.74Z" />
+          <!-- P -->
+          <path d="M260.76 0H271.04A11.47 11.47 0 0 1 271.04 22.94H260.76ZM260.76 4.565H270.9A6.91 6.28 0 0 1 270.9 17.13H260.76Z" />
+          <path d="M260.76 0H265.71V39.38H260.76Z" />
+          <!-- H -->
+          <path d="M292.51 0H297.46V39.38H292.51Z" />
+          <path d="M323.56 0H328.51V39.38H323.56Z" />
+          <!-- Y -->
+          <path d="M338.51 0H343.99L358.25 21.94H352.77Z" />
+          <path d="M372.51 0H367.03L352.77 21.94H358.25Z" />
+          <path d="M353.035 17.19H357.985V39.38H353.035Z" />
+          <!-- 가로줄 -->
+          <path d="M0 17.19H361.34L358.25 21.94H0Z" />
+        </svg>
+      </div>
     </header>
 
     {stanzas.map((s) => (
@@ -85,6 +119,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     display: flex;
     align-items: flex-end;
   }
+  .ph-title { line-height: 0; }
+  /* 다른 페이지 제목과 같은 크기: 로고 글자 높이의 1.4배 */
+  .ph-word-svg { display: block; height: calc(22px * 39.38 / 41 * 1.4); width: auto; overflow: visible; }
+  @media (max-width: 600px) { .ph-word-svg { height: calc(16px * 39.38 / 41 * 1.4); } }
 
   /* ── PEACE / MINUS / ONE ── */
   .ph-word {
