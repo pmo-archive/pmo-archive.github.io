@@ -175,20 +175,5 @@
       "2017-vogue-korea-popup-09.jpg": "photo: Hypebeast",
       "2017-vogue-korea-popup-10.jpg": "photo: Hypebeast"
     }
-  },
-  {
-    "id": "2018-jeju-popup",
-    "date": "2018-03-30",
-    "year": "2018",
-    "dateLabel": "2018.3.30 – 4.22",
-    "title": "PEACEMINUSONE POP-UP STORE",
-    "kind": "popup",
-    "location": "AC.III.T (YG 리퍼블리크), 제주신화월드 · 제주",
-    "note": "",
-    "images": [
-      "assets/exhibitions/2018_jeju-popup_01.jpg",
-      "assets/exhibitions/2018_jeju-popup_02.jpg"
-    ],
-    "captions": {}
   }
 ]
