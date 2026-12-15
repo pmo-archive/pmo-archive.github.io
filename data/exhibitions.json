@@ -9,13 +9,10 @@
     "location": "갤러리 프랑크 엘바즈, 66 rue de Turenne · 파리",
     "note": "",
     "images": [
-      "assets/exhibitions/2017_paris-exhibition_01.jpg",
       "assets/exhibitions/2017_paris-exhibition_02.jpg",
       "assets/exhibitions/2017_paris-exhibition_03.jpg",
       "assets/exhibitions/2017_paris-exhibition_04.jpg",
       "assets/exhibitions/2017-paris-exhibition-05.jpg",
-      "assets/exhibitions/2017-paris-exhibition-06.jpg",
-      "assets/exhibitions/2017-paris-exhibition-07.jpg",
       "assets/exhibitions/2017-paris-exhibition-08.jpg",
       "assets/exhibitions/2017-paris-exhibition-09.jpg",
       "assets/exhibitions/2017-paris-exhibition-10.jpg",
@@ -35,7 +32,6 @@
     "location": "배오개 다리 근처, 종로 · 서울",
     "note": "",
     "images": [
-      "assets/exhibitions/2017_seoul-popup_01.jpg",
       "assets/exhibitions/2017-seoul-popup-hb-01.jpg",
       "assets/exhibitions/2017-seoul-popup-hb-03.jpg",
       "assets/exhibitions/2017-seoul-popup-hb-04.jpg",
@@ -117,27 +113,32 @@
     "location": "普慶坊 20號 · 大安臺 9號, 상환 · 홍콩",
     "note": "",
     "images": [
-      "assets/exhibitions/2017_hongkong-popup_01.jpg",
       "assets/exhibitions/2017-hongkong-popup-ig-byfizvxn96v.jpg",
       "assets/exhibitions/2017-hongkong-popup-ig-byfujt2nclx.jpg",
       "assets/exhibitions/2017-hongkong-popup-02.jpg",
-      "assets/exhibitions/2017-hongkong-popup-03.jpg",
+      "assets/exhibitions/2017-hongkong-popup-03a.jpg",
+      "assets/exhibitions/2017-hongkong-popup-03b.jpg",
       "assets/exhibitions/2017-hongkong-popup-04.jpg",
       "assets/exhibitions/2017-hongkong-popup-05.jpg",
       "assets/exhibitions/2017-hongkong-popup-06.jpg",
-      "assets/exhibitions/2017-hongkong-popup-07.jpg",
+      "assets/exhibitions/2017-hongkong-popup-07a.jpg",
+      "assets/exhibitions/2017-hongkong-popup-07b.jpg",
       "assets/exhibitions/2017-hongkong-popup-08.jpg",
-      "assets/exhibitions/2017-hongkong-popup-09.jpg"
+      "assets/exhibitions/2017-hongkong-popup-09a.jpg",
+      "assets/exhibitions/2017-hongkong-popup-09b.jpg"
     ],
     "captions": {
       "2017-hongkong-popup-02.jpg": "photo: Hypebeast",
-      "2017-hongkong-popup-03.jpg": "photo: Hypebeast",
       "2017-hongkong-popup-04.jpg": "photo: Hypebeast",
       "2017-hongkong-popup-05.jpg": "photo: Hypebeast",
       "2017-hongkong-popup-06.jpg": "photo: Hypebeast",
-      "2017-hongkong-popup-07.jpg": "photo: Hypebeast",
       "2017-hongkong-popup-08.jpg": "photo: Hypebeast",
-      "2017-hongkong-popup-09.jpg": "photo: Hypebeast"
+      "2017-hongkong-popup-03a.jpg": "photo: Hypebeast",
+      "2017-hongkong-popup-03b.jpg": "photo: Hypebeast",
+      "2017-hongkong-popup-07a.jpg": "photo: Hypebeast",
+      "2017-hongkong-popup-07b.jpg": "photo: Hypebeast",
+      "2017-hongkong-popup-09a.jpg": "photo: Hypebeast",
+      "2017-hongkong-popup-09b.jpg": "photo: Hypebeast"
     }
   },
   {

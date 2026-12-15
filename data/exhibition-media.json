@@ -1,14 +1,6 @@
 {
-  "2017_hongkong-popup_01.jpg": {
-    "w": 600,
-    "h": 600
-  },
   "2017_osaka-popup_01.jpg": {
     "w": 1333,
-    "h": 889
-  },
-  "2017_paris-exhibition_01.jpg": {
-    "w": 889,
     "h": 889
   },
   "2017_paris-exhibition_02.jpg": {
@@ -22,10 +14,6 @@
   "2017_paris-exhibition_04.jpg": {
     "w": 756,
     "h": 397
-  },
-  "2017_seoul-popup_01.jpg": {
-    "w": 889,
-    "h": 889
   },
   "2017-osaka-popup-02.jpg": {
     "w": 1500,
@@ -51,10 +39,6 @@
     "w": 1500,
     "h": 1000
   },
-  "2017-hongkong-popup-03.jpg": {
-    "w": 1500,
-    "h": 1000
-  },
   "2017-hongkong-popup-04.jpg": {
     "w": 1500,
     "h": 1000
@@ -67,29 +51,13 @@
     "w": 1500,
     "h": 1000
   },
-  "2017-hongkong-popup-07.jpg": {
-    "w": 1500,
-    "h": 1000
-  },
   "2017-hongkong-popup-08.jpg": {
-    "w": 1500,
-    "h": 1000
-  },
-  "2017-hongkong-popup-09.jpg": {
     "w": 1500,
     "h": 1000
   },
   "2017-paris-exhibition-05.jpg": {
     "w": 800,
     "h": 419
-  },
-  "2017-paris-exhibition-06.jpg": {
-    "w": 721,
-    "h": 378
-  },
-  "2017-paris-exhibition-07.jpg": {
-    "w": 750,
-    "h": 750
   },
   "2017-paris-exhibition-08.jpg": {
     "w": 1080,
@@ -246,5 +214,29 @@
   "2017-vogue-korea-popup-10.jpg": {
     "w": 1170,
     "h": 780
+  },
+  "2017-hongkong-popup-03a.jpg": {
+    "w": 745,
+    "h": 1000
+  },
+  "2017-hongkong-popup-03b.jpg": {
+    "w": 745,
+    "h": 1000
+  },
+  "2017-hongkong-popup-07a.jpg": {
+    "w": 745,
+    "h": 1000
+  },
+  "2017-hongkong-popup-07b.jpg": {
+    "w": 745,
+    "h": 1000
+  },
+  "2017-hongkong-popup-09a.jpg": {
+    "w": 746,
+    "h": 1000
+  },
+  "2017-hongkong-popup-09b.jpg": {
+    "w": 745,
+    "h": 1000
   }
 }
