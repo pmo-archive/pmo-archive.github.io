@@ -215,7 +215,9 @@ const kinds = [...new Set(events.map((e) => e.kind))];
     gap: var(--space-1);
     margin-bottom: var(--space-3);
   }
-  .exh-title { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 0.95; letter-spacing: 0.02em; font-weight: 300; font-family: 'Jost', var(--font-sans); }
+  .exh-title { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 0.95; letter-spacing: 0.02em; font-weight: 300; font-family: 'Jost', var(--font-sans); position: relative; width: fit-content; align-self: flex-start; }
+  /* 로고처럼 가운데 가로줄 */
+  .exh-title::after { content: ''; position: absolute; left: 0; right: 0.02em; top: 50%; height: 0.045em; background: currentColor; transform: translateY(-50%); }
   .exh-count { color: var(--faint); margin-top: var(--space-1); }
 
   /* ── 연도 인덱스 ─────────────────────────── */
