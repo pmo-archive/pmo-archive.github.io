@@ -48,8 +48,9 @@ function packRows(images: Shot[], TARGET: number) {
       prev.sum += cur[0].ar;
     } else {
       // 거의 다 찬 마지막 줄은 그냥 채우고, 헐거우면 늘리지 않고 왼쪽 정렬로 둔다.
-      // 마지막에 한 장만 남으면 폭 가득 크게 (마무리 사진으로 페이지를 채움)
-      rows.push({ items: cur, sum, full: cur.length === 1 || sum >= TARGET * 0.85 });
+      // 마지막에 한 장만 남으면 폭 가득 크게 (마무리 사진으로 페이지를 채움).
+      // 2장 이상이라도 비율 합이 줄의 60% 이상이면 폭을 채워 조금 크게 마무리 (예: 가로 1 + 세로 1)
+      rows.push({ items: cur, sum, full: cur.length === 1 || sum >= TARGET * 0.6 });
     }
   }
   return rows;
