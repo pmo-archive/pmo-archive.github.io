@@ -13,8 +13,31 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <Base title="Archive">
   <section class="archive">
     <header class="archive-head">
-      <p class="t-meta">archive — {products.length} records</p>
-      <h1 class="t-xl">기록</h1>
+      <h1 class="archive-title" aria-label="ARCHIVE">
+        <!-- EXHIBITION·COLLABORATION과 같은 방식: 로고(logo.png) 실측값. A·C·E·I는 로고 글자 맞춤값, R·H·V는 같은 규칙(V = A를 뒤집은 모양).
+             첫 글자 A가 사선이라 가로줄 왼쪽 끝은 A 바깥 사선에 맞춰 비스듬히 자름(튀어나오지 않게) -->
+        <svg class="archive-word" viewBox="0 0 251.51 39.38" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+          <!-- A -->
+          <path d="M0 39.38L16.17 0H21.35L37.05 39.38H31.85L18.55 6.01L4.85 39.38Z" />
+          <!-- R -->
+          <path d="M45.55 0H56.58A10.97 10.97 0 0 1 56.58 21.94H45.55ZM45.55 4.565H56.28A6.31 6.31 0 0 1 56.28 17.185H45.55Z" />
+          <path d="M45.55 0H50.5V39.38H45.55Z" />
+          <path d="M55.55 19.565H60.85L69.85 39.38H64.55Z" />
+          <!-- C -->
+          <path d="M107.67 1.77A20.67 20.58 0 1 0 107.67 37.63L107.67 31.785A15.54 15.96 0 1 1 107.67 7.615Z" />
+          <!-- H -->
+          <path d="M120.12 0H125.07V39.38H120.12Z" />
+          <path d="M147.67 0H152.62V39.38H147.67Z" />
+          <!-- I -->
+          <path d="M168.32 0H173.27V39.38H168.32Z" />
+          <!-- V -->
+          <path d="M183.27 0L199.44 39.38H204.62L220.32 0H215.12L201.82 33.37L188.12 0Z" />
+          <!-- E -->
+          <path d="M230.32 0H251.51V4.565H235.27V34.815H251.51V39.38H230.32Z" />
+          <!-- 가로줄 -->
+          <path d="M9.11 17.19H251.51V21.94H7.16Z" />
+        </svg>
+      </h1>
     </header>
 
     <div class="filters" role="group" aria-label="아카이브 필터">
@@ -66,6 +89,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     flex-direction: column;
     gap: var(--space-1);
   }
+  .archive-title { margin: 0; line-height: 0; align-self: flex-start; }
+  /* 전시·콜라보 제목과 같은 크기: 로고 글자 높이의 1.4배 */
+  .archive-word { display: block; height: calc(22px * 39.38 / 41 * 1.4); width: auto; overflow: visible; }
+  @media (max-width: 600px) { .archive-word { height: calc(16px * 39.38 / 41 * 1.4); } }
 
   /* ── filters ── */
   .filters {
