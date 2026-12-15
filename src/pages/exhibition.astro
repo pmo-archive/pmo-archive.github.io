@@ -108,7 +108,35 @@ const kinds = [...new Set(events.map((e) => e.kind))];
 >
   <div class="exh">
     <header class="exh-head">
-      <h1 class="exh-title">EXHIBITION</h1>
+      <h1 class="exh-title" aria-label="EXHIBITION">
+        <svg class="exh-word" viewBox="0 0 659 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="butt" stroke-linejoin="miter">
+          <defs><clipPath id="exh-cap"><rect x="0" y="0" width="659" height="100" /></clipPath></defs>
+          <g clip-path="url(#exh-cap)">
+            <!-- E -->
+            <path d="M3.5 0V100M0 3.5H52M0 96.5H52" />
+            <!-- X -->
+            <path d="M71.7 -4L134.3 104M134.3 -4L71.7 104" />
+            <!-- H -->
+            <path d="M157.5 0V100M216.5 0V100" />
+            <!-- I -->
+            <path d="M243.5 0V100" />
+            <!-- B -->
+            <path d="M270.5 0V100M267 3.5H294.75A23.25 23.25 0 0 1 294.75 50M267 96.5H296.75A23.25 23.25 0 0 0 296.75 50" />
+            <!-- I -->
+            <path d="M346.5 0V100" />
+            <!-- T -->
+            <path d="M370 3.5H426M398 0V100" />
+            <!-- I -->
+            <path d="M449.5 0V100" />
+            <!-- O -->
+            <circle cx="523" cy="50" r="46.5" />
+            <!-- N -->
+            <path d="M596.5 0V100M655.5 0V100M595.2 -4L656.8 104" />
+            <!-- 가로줄 -->
+            <path d="M0 50H659" />
+          </g>
+        </svg>
+      </h1>
     </header>
 
     <nav class="exh-index" aria-label="전시 목록">
@@ -215,9 +243,9 @@ const kinds = [...new Set(events.map((e) => e.kind))];
     gap: var(--space-1);
     margin-bottom: var(--space-3);
   }
-  .exh-title { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 0.95; letter-spacing: 0.02em; font-weight: 300; font-family: 'Jost', var(--font-sans); position: relative; width: fit-content; align-self: flex-start; }
-  /* 로고처럼 가로줄 — Jost 300의 E·H·B 가운데 획(기준선 위 0.359–0.410em)에 정확히 겹치고, 첫 글자 E 왼쪽 끝 ~ 마지막 N 오른쪽 끝까지만 */
-  .exh-title::after { content: ''; position: absolute; left: 0.078em; right: 0.103em; top: 0.4125em; height: 0.051em; background: currentColor; }
+  .exh-title { margin: 0; line-height: 0; align-self: flex-start; }
+  /* 로고처럼 직접 그린 글자 — 가로줄이 정확히 가운데(E·H·B 가운데 획 자리)를 지나고 첫 글자 왼쪽 끝 ~ 마지막 글자 오른쪽 끝까지만 */
+  .exh-word { display: block; height: clamp(1.9rem, 5.6vw, 4.2rem); width: auto; overflow: visible; }
   .exh-count { color: var(--faint); margin-top: var(--space-1); }
 
   /* ── 연도 인덱스 ─────────────────────────── */
