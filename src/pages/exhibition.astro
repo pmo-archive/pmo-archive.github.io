@@ -319,6 +319,8 @@ const kinds = [...new Set(events.map((e) => e.kind))];
     display: flex;
     gap: 6px;
     aspect-ratio: var(--sum);
+    /* 사진 원본 크기가 줄 높이를 밀어 올리지 않게 (마지막 한 장이 원본 1500px로 튀어나오던 문제) */
+    min-height: 0;
   }
 
   .shot {
