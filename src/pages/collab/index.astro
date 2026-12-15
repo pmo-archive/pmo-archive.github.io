@@ -38,7 +38,47 @@ const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}
 <Base title="Collab" description="PEACEMINUSONE 협업 아카이브 — 파트너별로 모아 본 기록.">
   <section class="collab">
     <header class="collab-head">
-      <h1 class="collab-title">Collab</h1>
+      <h1 class="collab-title" aria-label="COLLABORATION">
+        <!-- 전시 페이지 EXHIBITION과 같은 방식: 로고(logo.png) 실측값으로 그림. 단위 = 로고 원본 픽셀, 글자 높이 39.38.
+             C·O·A·N·I는 로고 글자 실측, L·B·R·T는 같은 획 두께/간격 규칙으로 그림. A 가로획·B 허리·R 허리는 가로줄이 대신 -->
+        <!-- C·O·A·N은 로고 글자에 수치를 자동 맞춤(오차 C 2.8% · O 2.1% · A 1.4%)한 값. A–T 사이는 넉넉히(아래 기준 약 10) -->
+        <svg class="collab-word" viewBox="0 0 477.12 39.38" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+          <!-- C -->
+          <path d="M30.82 1.77A20.67 20.58 0 1 0 30.82 37.63L30.82 31.785A15.54 15.96 0 1 1 30.82 7.615Z" />
+          <!-- O -->
+          <path d="M36.82 19.74A20.72 20.62 0 1 0 78.26 19.74A20.72 20.62 0 1 0 36.82 19.74ZM41.82 19.74A15.72 15.94 0 1 0 73.26 19.74A15.72 15.94 0 1 0 41.82 19.74Z" />
+          <!-- L -->
+          <path d="M90.44 0H95.39V34.815H108.44V39.38H90.44Z" />
+          <!-- L -->
+          <path d="M120.24 0H125.19V34.815H138.24V39.38H120.24Z" />
+          <!-- A -->
+          <path d="M144.59 39.38L160.76 0H165.94L181.64 39.38H176.44L163.14 6.01L149.44 39.38Z" />
+          <!-- B -->
+          <path d="M190.14 0H201.17A10.97 10.97 0 0 1 201.17 21.94H190.14ZM190.14 4.565H200.87A6.31 6.31 0 0 1 200.87 17.185H190.14Z" />
+          <path d="M190.14 17.19H202.545A11.095 11.095 0 0 1 202.545 39.38H190.14ZM190.14 21.94H202.245A6.4375 6.4375 0 0 1 202.245 34.815H190.14Z" />
+          <path d="M190.14 0H195.09V39.38H190.14Z" />
+          <!-- O -->
+          <path d="M221.64 19.74A20.72 20.62 0 1 0 263.08 19.74A20.72 20.62 0 1 0 221.64 19.74ZM226.64 19.74A15.72 15.94 0 1 0 258.08 19.74A15.72 15.94 0 1 0 226.64 19.74Z" />
+          <!-- R -->
+          <path d="M275.26 0H286.29A10.97 10.97 0 0 1 286.29 21.94H275.26ZM275.26 4.565H285.99A6.31 6.31 0 0 1 285.99 17.185H275.26Z" />
+          <path d="M275.26 0H280.21V39.38H275.26Z" />
+          <path d="M285.26 19.565H290.56L299.56 39.38H294.26Z" />
+          <!-- A -->
+          <path d="M305.91 39.38L322.08 0H327.26L342.96 39.38H337.76L324.46 6.01L310.76 39.38Z" />
+          <!-- T -->
+          <path d="M344.96 0H366.46V4.565H358.185V39.38H353.235V4.565H344.96Z" />
+          <!-- I -->
+          <path d="M375.46 0H380.41V39.38H375.46Z" />
+          <!-- O -->
+          <path d="M394.11 19.74A20.72 20.62 0 1 0 435.55 19.74A20.72 20.62 0 1 0 394.11 19.74ZM399.11 19.74A15.72 15.94 0 1 0 430.55 19.74A15.72 15.94 0 1 0 399.11 19.74Z" />
+          <!-- N -->
+          <path d="M447.73 0H452.61V39.38H447.73Z" />
+          <path d="M472.23 0H477.12V39.38H472.23Z" />
+          <path d="M448.65 0H453.5L475.75 39.38H470.9Z" />
+          <!-- 가로줄 -->
+          <path d="M0 17.19H477.12V21.94H0Z" />
+        </svg>
+      </h1>
     </header>
 
     {groups.map((g) => (
@@ -68,7 +108,10 @@ const span = (r) => (r.first === r.last ? `${r.first}` : `${r.first}–${r.last}
 </Base>
 
 <style>
-  .collab-title { font-size: clamp(3.5rem, 12vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 500; }
+  .collab-title { margin: 0; line-height: 0; align-self: flex-start; }
+  /* 전시 페이지 제목과 같은 크기: 로고 글자 높이의 1.4배 */
+  .collab-word { display: block; height: calc(22px * 39.38 / 41 * 1.4); width: auto; overflow: visible; }
+  @media (max-width: 600px) { .collab-word { height: calc(16px * 39.38 / 41 * 1.4); } }
   .collab {
     padding: calc(var(--header-h) + var(--space-4)) var(--gutter) var(--space-5);
     display: flex;

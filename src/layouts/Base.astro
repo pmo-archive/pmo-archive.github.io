@@ -91,7 +91,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <button type="button" class="mode-opt" data-set-mode="aloof">aloof</button>
         <button type="button" class="mode-opt" data-set-mode="classic">classic</button>
       </div>
-      <p class="t-meta footer-year">{site.footer.line2}</p>
+      {site.footer.line2 && <p class="t-meta footer-year">{site.footer.line2}</p>}
       {site.footer.credit && <p class="t-meta footer-credit">{site.footer.credit}</p>}
     </footer>
     <script is:inline>
