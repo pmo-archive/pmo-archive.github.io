@@ -86,14 +86,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </main>
 
     <footer class="site-footer">
-      <p class="t-meta">{site.footer.line1}</p>
+      <div class="footer-lines">
+        <p class="t-meta">{site.footer.line1}</p>
+        {site.footer.notice && <p class="t-meta footer-notice">{site.footer.notice}</p>}
+      </div>
       <div class="mode-switch" aria-label="site mode">
         <button type="button" class="mode-opt" data-set-mode="aloof">aloof</button>
         <button type="button" class="mode-opt" data-set-mode="classic">classic</button>
       </div>
       {site.footer.line2 && <p class="t-meta footer-year">{site.footer.line2}</p>}
       {site.footer.credit && <p class="t-meta footer-credit">{site.footer.credit}</p>}
-      {site.footer.notice && <p class="footer-notice">{site.footer.notice}</p>}
     </footer>
     <script is:inline>
       // 모드 토글 — 히어로·푸터 어디의 버튼이든 같은 키에 저장하고 새로고침
@@ -192,17 +194,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     padding-top: var(--space-2);
   }
 
-  /* 맨 아래 — 비공식 고지문(한글, 대문자 변환 없이 작게) */
-  .footer-notice {
-    flex-basis: 100%;
-    margin: 0;
-    text-align: center;
-    color: var(--faint);
-    font-size: 11px;
-    line-height: 1.6;
-    letter-spacing: 0;
-    word-break: keep-all;
-  }
+  /* UNOFFICIAL 줄 바로 밑 — 같은 글꼴(t-meta)로 비공식 고지문 */
+  .footer-lines { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-width: 0; }
+  .footer-lines p { margin: 0; }
+  .footer-notice { word-break: keep-all; line-height: 1.7; }
+  /* 고지문 폭 약 790px + 오른쪽 aloof/classic → 화면이 1080px 이상이면 한 줄 고정. 그보다 좁으면 어쩔 수 없이 줄바꿈 */
+  @media (min-width: 1080px) { .footer-notice { white-space: nowrap; } }
 
   /* 모드 토글(푸터) — 결정용, 존재감 낮게 */
   .mode-switch {
