@@ -216,8 +216,8 @@ const kinds = [...new Set(events.map((e) => e.kind))];
     margin-bottom: var(--space-3);
   }
   .exh-title { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 0.95; letter-spacing: 0.02em; font-weight: 300; font-family: 'Jost', var(--font-sans); position: relative; width: fit-content; align-self: flex-start; }
-  /* 로고처럼 가운데 가로줄 */
-  .exh-title::after { content: ''; position: absolute; left: 0; right: 0.02em; top: 50%; height: 0.045em; background: currentColor; transform: translateY(-50%); }
+  /* 로고처럼 가로줄 — Jost 300의 E·H·B 가운데 획(기준선 위 0.359–0.410em)에 정확히 겹치고, 첫 글자 E 왼쪽 끝 ~ 마지막 N 오른쪽 끝까지만 */
+  .exh-title::after { content: ''; position: absolute; left: 0.078em; right: 0.103em; top: 0.4125em; height: 0.051em; background: currentColor; }
   .exh-count { color: var(--faint); margin-top: var(--space-1); }
 
   /* ── 연도 인덱스 ─────────────────────────── */
