@@ -280,10 +280,12 @@ const server = http.createServer(async (req, res) => {
 
     // 사이트에 올리기: 커밋 → 최신 내용 받기 → 푸시
     if (req.method === 'POST' && p === '/api/publish') {
-      const { message } = await body(req);
+      const { message, paths } = await body(req);
+      // 추가로 올릴 소스 파일 (src/ 또는 scripts/ 아래 파일만 허용)
+      const extra = (Array.isArray(paths) ? paths : []).filter((f) => typeof f === 'string' && /^(src|scripts)\/[\w\-./\[\]]+$/.test(f) && !f.includes('..'));
       const log = [];
       const step = async (args) => { const r = await run('git', args); log.push(`$ git ${args.join(' ')}\n${r.out}`); return r.ok; };
-      await step(['add', '-A', '--', ...TRACKED]);
+      await step(['add', '-A', '--', ...TRACKED, ...extra]);
       const msg = (message || '').trim() || '편집기에서 수정';
       if (!(await step(['commit', '-m', msg]))) return send(res, 200, { ok: false, log: log.join('\n') + '\n(올릴 변경 사항이 없습니다)' });
       if (!(await step(['pull', '--rebase', '--autostash']))) return send(res, 200, { ok: false, log: log.join('\n') });
