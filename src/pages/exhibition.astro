@@ -248,8 +248,8 @@ const kinds = [...new Set(events.map((e) => e.kind))];
   .exh-title { margin: 0; line-height: 0; align-self: flex-start; }
   /* 로고처럼 직접 그린 글자 — 가로줄이 정확히 가운데(E·H·B 가운데 획 자리)를 지나고 첫 글자 왼쪽 끝 ~ 마지막 글자 오른쪽 끝까지만 */
   /* 글자 높이 = 상단 로고 글자 높이 (로고 이미지 22px 중 39.38/41) */
-  .exh-word { display: block; height: calc(22px * 39.38 / 41); width: auto; overflow: visible; }
-  @media (max-width: 600px) { .exh-word { height: calc(16px * 39.38 / 41); } }
+  .exh-word { display: block; height: calc(22px * 39.38 / 41 * 1.4); width: auto; overflow: visible; }
+  @media (max-width: 600px) { .exh-word { height: calc(16px * 39.38 / 41 * 1.4); } }
   .exh-count { color: var(--faint); margin-top: var(--space-1); }
 
   /* ── 연도 인덱스 ─────────────────────────── */
